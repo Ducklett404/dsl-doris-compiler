@@ -1,0 +1,225 @@
+{
+  "formatVersion": "project-acceptance-v1",
+  "status": "PASS_OFFLINE_REAL_NOT_RUN",
+  "identity": {
+    "gitCommit": "d9bcd83077e7b9b8cd072d995fb8acaff80e58d4",
+    "gitMetadataAvailable": true,
+    "gitDirty": true,
+    "sourceSha256": "ee23fbd6a986878f49dafc32cd9b18e1ec3a7fe9ee6c027cbd2aefdf4ef657c0",
+    "registrySha256": "401c7f5073d2a4ee4f29231b679e44fc56e90df75226cb05851c28bc9b6f3071",
+    "fieldRulesSha256": "5df0d652462f27a7a2b8b078cb1d0af937ad09a91fd3aa493596ea35c8205e64",
+    "policySha256": "18e6fa64c8d2b46a214ed27ef3cbf3bc24e00b3adc593e261cd70916b93efa29",
+    "manifestSha256": "306f333e28c82c9f2c634d8a1eb64eb49d3092937d8ca7d2742d96ecdcf21a95",
+    "compilerJarSha256": "de7b38388af9ebb0158e41e17963bb1e07dfaa7693cdec2983f4b1a9e602ba98",
+    "matrices": {
+      "config/acceptance/project-combination-matrix-v1.json": "b993f7cedd6d5ddd76fba54ee573ff12727b296492ebf4c3d883f2449ddf7d0e",
+      "config/acceptance/project-rank-matrix-v1.json": "a5ddb53b88380aecbe48708565f359378a3adb8b83f6ef41d36dd240d66ea41e"
+    },
+    "executionOptions": {
+      "withDoris": false,
+      "distribution": "dsl-doris-official-01a104f9",
+      "dataRoot": "/Users/shiyilang/Documents/竞赛/揭榜挂帅",
+      "referenceDatabase": "/Users/shiyilang/Documents/竞赛/揭榜挂帅/dsl-doris-compiler/target/data-audit/acceptance-a0f7260.duckdb",
+      "rounds": 30,
+      "restart": false,
+      "matrixTimeoutSeconds": 43200,
+      "maxCertificateAgeHours": 24,
+      "java": "java",
+      "python": "/private/var/folders/5s/tbd169ws6yggn2q2r6nv61hc0000gn/T/competition-audit-env.1XLjcl/bin/python",
+      "rawPrecheck": {
+        "version": "raw-all-matrices-precheck-v1",
+        "rounds": 1,
+        "caseCounts": {
+          "official-field-matrix": 94,
+          "official-combinations": 79,
+          "official-rank-combinations": 172
+        },
+        "performanceSamples": false,
+        "enabled": false
+      },
+      "environmentFreezeVersion": "owned-runtime-v2-fe-process",
+      "automaticSleepPrevention": {
+        "status": "NOT_APPLICABLE",
+        "mechanism": "NON_WINDOWS"
+      }
+    },
+    "rawReference": {
+      "path": "/Users/shiyilang/Documents/竞赛/揭榜挂帅/dsl-doris-compiler/target/data-audit/acceptance-a0f7260.duckdb",
+      "enabled": false,
+      "sha256": null,
+      "bytes": null,
+      "pendingWal": false
+    },
+    "dorisEnvironment": null
+  },
+  "officialAcceptanceEligible": false,
+  "formalAcceptanceStatus": "NOT_RUN",
+  "stages": [
+    {
+      "name": "portable-fields",
+      "status": "PASS",
+      "directory": "portable-fields-attempt-001",
+      "exitCode": 0,
+      "machineStatus": "PASS",
+      "artifactHashes": {
+        "command.log": "5088417ecf646ad1f26d6967a47e0f2ce12f11ffdc8962980c9ad93177d6a129",
+        "matrix.json": "06eee3442fd0b410c2818235545a0abd11e99ace284400fda5b23958b840d5cc",
+        "result.json": "3172bf15331dd80435addf1fa57d48116cec44562ed84e8c65e4ee59b6bada3c"
+      },
+      "elapsedSeconds": 5.328
+    },
+    {
+      "name": "portable-combinations",
+      "status": "PASS",
+      "directory": "portable-combinations-attempt-001",
+      "exitCode": 0,
+      "machineStatus": "PASS",
+      "artifactHashes": {
+        "command.log": "c339cdf94d268f925c3e7707349d94d1dfb5b16e311dfcfaf939b0db07f383ce",
+        "matrix.json": "b993f7cedd6d5ddd76fba54ee573ff12727b296492ebf4c3d883f2449ddf7d0e",
+        "result.json": "cbf98aafe2b49e1ade3252d1842c66caf76b2017e6032d0f94907b99f024798a"
+      },
+      "elapsedSeconds": 16.68
+    },
+    {
+      "name": "portable-rank-combinations",
+      "status": "PASS",
+      "directory": "portable-rank-combinations-attempt-001",
+      "exitCode": 0,
+      "machineStatus": "PASS",
+      "artifactHashes": {
+        "command.log": "4245398afd8d721ad062ba45551bca31d1d38a3f94acd099ee2d6fedff4094f0",
+        "matrix.json": "8d6fa0150add1b43a117f05f41c2999627d8aac24faba936a1106f3d87b7506c",
+        "result.json": "54c4dadcba7c3406e3fb3d914e3f47b5d24b005893cd1e2d5c5f000bf7605144"
+      },
+      "elapsedSeconds": 10.933
+    },
+    {
+      "name": "compiler-performance",
+      "status": "PASS",
+      "directory": "compiler-performance-attempt-001",
+      "exitCode": 0,
+      "machineStatus": "PASS",
+      "artifactHashes": {
+        "command.log": "dc17da1985d07657cd13e754ade14bccb43a9da35901e1ecf6cdfc061b2a775a",
+        "compiler-performance.json": "e2d28d552b0da2618c0472463826c5fe51a46b5f87f61f4a6e478c1c40842f34",
+        "compiler-performance.md": "3e4e26104a8b74e1063dba67fcc8111326a5ffbf2d9a3aab1e8336d506b53167",
+        "result.json": "60149da7dfdb58377410d54f8895f3010ba1153b4f04150f394950ae9ff2b9c0"
+      },
+      "elapsedSeconds": 0.934
+    },
+    {
+      "name": "sources",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "native-numeric-comparisons",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "native-ma-precision",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "native-rsi-precision",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "native-fields",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "native-combinations",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "native-rank-combinations",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "raw-official-field-matrix-precheck",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "raw-official-combinations-precheck",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "raw-official-rank-combinations-precheck",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "official-field-matrix",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "official-field-verification",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "official-combinations",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "official-combination-explanations",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "official-rank-combinations",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "official-rank-explanations",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "official-field-matrix-timings",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "official-combinations-timings",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "official-rank-combinations-timings",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "resource-stability",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "strict-gates",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    },
+    {
+      "name": "formal-gate",
+      "status": "NOT_RUN",
+      "reason": "Run explicitly with --with-doris and the immutable raw sources"
+    }
+  ],
+  "startedAtUtc": "2026-11-28T13:40:10.300113+00:00",
+  "attempts": [],
+  "completedAtUtc": "2026-11-28T13:40:44.280390+00:00"
+}

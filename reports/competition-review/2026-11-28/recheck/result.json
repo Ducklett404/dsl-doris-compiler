@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "gitHead": "d9bcd83077e7b9b8cd072d995fb8acaff80e58d4",
+  "jarSha256": "de7b38388af9ebb0158e41e17963bb1e07dfaa7693cdec2983f4b1a9e602ba98",
+  "manifestSha256": "306f333e28c82c9f2c634d8a1eb64eb49d3092937d8ca7d2742d96ecdcf21a95",
+  "system": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5 (v3.13.5:6cb20a219a8, Jun 11 2025, 12:23:45) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "duckdb": "1.4.3",
+  "historicalJarSha256": "eefdb0ece3f3dbf2352929a4410247bf0453a9d1f64fcd7f9e55ba82c7e164d1",
+  "archivedDorisExecutions": 91,
+  "archivedCasesRowChecked": 67,
+  "slowestArchivedCase": "ma20",
+  "slowestArchivedTotalMillis": 5708.9719,
+  "rawCsvExample": {
+    "case": "date-2026-04-14-京",
+    "dsl": "indicator('京', '', '收盘价', '2026-04-14', '', '', '') > 1",
+    "rows": 306,
+    "currentSqlSha256": "fdda1b38bcdfdeea231999d3672d66172d081567695445748b32fb12782482ac",
+    "originalAndExtensionPortableRowsExactlyEqual": true,
+    "expectedAndArchivedActualExactlyEqual": true
+  },
+  "extension": {
+    "changedJavaLines": 0,
+    "sameJarBeforeAndAfter": true,
+    "defaultRegistryRejected": true,
+    "extendedRegistryAccepted": true,
+    "scaledSqlAndBoundThresholdChecked": true
+  },
+  "currentLiveDorisExecuted": false
+}

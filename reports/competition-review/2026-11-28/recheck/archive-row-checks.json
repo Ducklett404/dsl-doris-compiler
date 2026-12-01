@@ -1,0 +1,471 @@
+[
+  {
+    "case": "date-2006-01-04-沪",
+    "rows": 641,
+    "match": true,
+    "actualFile": "date-2006-01-04-沪.json",
+    "actualSha256": "2d8c445a55b2d1042d9b31b6bbe2a95fec0e322334c98ef46ef4fc9f5179dd64"
+  },
+  {
+    "case": "date-2006-01-04-深",
+    "rows": 393,
+    "match": true,
+    "actualFile": "date-2006-01-04-深.json",
+    "actualSha256": "bbabddef85ddb0d50700c0e8d054d892e4a8668a35094c4ad52628beb38e2c2b"
+  },
+  {
+    "case": "date-2006-01-04-京",
+    "rows": 0,
+    "match": true,
+    "actualFile": "date-2006-01-04-京.json",
+    "actualSha256": "a4e78f40785ad3a5db3b8a9580bf558c230c6897ba22209456bbb79b4afb1aee"
+  },
+  {
+    "case": "date-2010-05-13-沪",
+    "rows": 770,
+    "match": true,
+    "actualFile": "date-2010-05-13-沪.json",
+    "actualSha256": "88ec8c8732cb80766cb11585fb2e93830c6256bd6f99c2dbb7b53bd87d957a94"
+  },
+  {
+    "case": "date-2010-05-13-深",
+    "rows": 827,
+    "match": true,
+    "actualFile": "date-2010-05-13-深.json",
+    "actualSha256": "51e38d1b57924ec4dd58b44608cc47e96fa0ef0151f8828fafd8539363db1c10"
+  },
+  {
+    "case": "date-2010-05-13-京",
+    "rows": 1,
+    "match": true,
+    "actualFile": "date-2010-05-13-京.json",
+    "actualSha256": "1cde959fb4df3d817944b9f9d3126c25aea561c2bfdb632d6e42f73e5281ae30"
+  },
+  {
+    "case": "date-2018-08-20-沪",
+    "rows": 1343,
+    "match": true,
+    "actualFile": "date-2018-08-20-沪.json",
+    "actualSha256": "538c8e15e640904399300d89a91f713df0b3f24d3e2799c2c57da081b43ceb4f"
+  },
+  {
+    "case": "date-2018-08-20-深",
+    "rows": 1910,
+    "match": true,
+    "actualFile": "date-2018-08-20-深.json",
+    "actualSha256": "2327e7c9df1694d37f54f006e20470aa7c123497ab8586c4fc29254d95ec8c14"
+  },
+  {
+    "case": "date-2018-08-20-京",
+    "rows": 10,
+    "match": true,
+    "actualFile": "date-2018-08-20-京.json",
+    "actualSha256": "7d02f23f03e9e50263b1de968449e30829c6540881c5cd2e4feee3dce43063b0"
+  },
+  {
+    "case": "date-2020-02-03-沪",
+    "rows": 1517,
+    "match": true,
+    "actualFile": "date-2020-02-03-沪.json",
+    "actualSha256": "bb7c343988664279fb5f7e9ce09d7e6272f5d0314fda4c39215ccdfeecf4e945"
+  },
+  {
+    "case": "date-2020-02-03-深",
+    "rows": 2065,
+    "match": true,
+    "actualFile": "date-2020-02-03-深.json",
+    "actualSha256": "b9321de717f5e06566012cf2dff7143428f1b9fa7232afd47d8cbbacf48f3a19"
+  },
+  {
+    "case": "date-2020-02-03-京",
+    "rows": 25,
+    "match": true,
+    "actualFile": "date-2020-02-03-京.json",
+    "actualSha256": "4cad552a3782ec2ab43e5c2e1a0555e3b1c893f33fb85297a2eaca9817df0f23"
+  },
+  {
+    "case": "date-2025-01-02-沪",
+    "rows": 2273,
+    "match": true,
+    "actualFile": "date-2025-01-02-沪.json",
+    "actualSha256": "e5670dbe10a3c3b46221d3ff22aee922c2b0c7f2efa8e212334e32cc3333737b"
+  },
+  {
+    "case": "date-2025-01-02-深",
+    "rows": 2873,
+    "match": true,
+    "actualFile": "date-2025-01-02-深.json",
+    "actualSha256": "9a115f69969b36a1a6f660a6634515954b3b716dca7c532c4e92d3e84eb6d924"
+  },
+  {
+    "case": "date-2025-01-02-京",
+    "rows": 263,
+    "match": true,
+    "actualFile": "date-2025-01-02-京.json",
+    "actualSha256": "476ac86d875e6a2f3d3529fcf9b2ecc755355cddee68932d1cb9b9afebd4d830"
+  },
+  {
+    "case": "date-2026-04-14-沪",
+    "rows": 2314,
+    "match": true,
+    "actualFile": "date-2026-04-14-沪.json",
+    "actualSha256": "492107ebfbf75ca1953f88d5e7736668bfe18bf5909d5db8daf8b451a41066b2"
+  },
+  {
+    "case": "date-2026-04-14-深",
+    "rows": 2915,
+    "match": true,
+    "actualFile": "date-2026-04-14-深.json",
+    "actualSha256": "f656d591c772cde8cfbbc7bdee3a81b1204522d0bcf179f70fcac8c46c965547"
+  },
+  {
+    "case": "date-2026-04-14-京",
+    "rows": 306,
+    "match": true,
+    "actualFile": "date-2026-04-14-京.json",
+    "actualSha256": "e8dd54a7da357a637663a53906600f53540b43cc7c3b282e7f51dff3647d04be"
+  },
+  {
+    "case": "date-2026-04-12-沪",
+    "rows": 0,
+    "match": true,
+    "actualFile": "date-2026-04-12-沪.json",
+    "actualSha256": "f0939fbc57bb7ba7a1987dac8a228f91a54cbd33bec2ea42799c84632b1689cd"
+  },
+  {
+    "case": "date-2026-04-12-深",
+    "rows": 0,
+    "match": true,
+    "actualFile": "date-2026-04-12-深.json",
+    "actualSha256": "e8296623998d611ec8165231ce639fe92ee315ec9a2126b3f5681792c5a780fa"
+  },
+  {
+    "case": "date-2026-04-12-京",
+    "rows": 0,
+    "match": true,
+    "actualFile": "date-2026-04-12-京.json",
+    "actualSha256": "010f0aa57c0d24d43c1b8b6d7ab9c5acedf83bdd4bfb8ae80e462e867bbb668d"
+  },
+  {
+    "case": "funds-2006-01-04",
+    "rows": 0,
+    "match": true,
+    "actualFile": "funds-2006-01-04.json",
+    "actualSha256": "e9af2ecacc5af92a4a0c2dcdc63ed4e05cffea603c6f1d7635b1453bcb378e02"
+  },
+  {
+    "case": "funds-2018-08-20",
+    "rows": 0,
+    "match": true,
+    "actualFile": "funds-2018-08-20.json",
+    "actualSha256": "d4d9dc69fdff8006e8bea369e7d414dba294a6014a44fe1cbca5029720ea909d"
+  },
+  {
+    "case": "funds-2020-02-03",
+    "rows": 350,
+    "match": true,
+    "actualFile": "funds-2020-02-03.json",
+    "actualSha256": "33d1ee8e3986eeb9302aee54102ecd15cbb1ee42163206436a2d071c552c94e7"
+  },
+  {
+    "case": "funds-2026-04-14",
+    "rows": 2247,
+    "match": true,
+    "actualFile": "funds-2026-04-14.json",
+    "actualSha256": "f08a78a84b4afa006605b30f9103d8933f9fc6e6ca12356cbb07d89913b01921"
+  },
+  {
+    "case": "market-沪|深",
+    "rows": 5229,
+    "match": true,
+    "actualFile": "market-沪_深.json",
+    "actualSha256": "c198133a9a498b23dc0e48b7e096dc51e058aeba559ac7ba791c83061bc67084"
+  },
+  {
+    "case": "market-^京",
+    "rows": 5229,
+    "match": true,
+    "actualFile": "market-^京.json",
+    "actualSha256": "6830111e5d9ccafc8fae73303104ea135a063f95bfc580944055934fb99c40fd"
+  },
+  {
+    "case": "ma3",
+    "rows": 5529,
+    "match": true,
+    "actualFile": "ma3.json",
+    "actualSha256": "bf7d9848303f5dff4daa2bf7119c9a48bc30e86cdb95261aef71c825bccde16a"
+  },
+  {
+    "case": "ma20",
+    "rows": 5186,
+    "match": true,
+    "actualFile": "ma20.json",
+    "actualSha256": "78d27ab14db2c6004e90e858030c4d05ea4090b19803710cee95b6f7e68ef93d"
+  },
+  {
+    "case": "CONS>=3",
+    "rows": 5529,
+    "match": true,
+    "actualFile": "CONS_=3.json",
+    "actualSha256": "e419a545ab480978259eed03d2ad90a981406c75f35783dbae59e05a56c1103c"
+  },
+  {
+    "case": "CONS=3",
+    "rows": 1,
+    "match": true,
+    "actualFile": "CONS=3.json",
+    "actualSha256": "f38cfc98e6d49dd4e40710a74246b82434c056d789713bb50abf8642a35deb36"
+  },
+  {
+    "case": "EXIST>=3",
+    "rows": 5526,
+    "match": true,
+    "actualFile": "EXIST_=3.json",
+    "actualSha256": "1395883c1332831c42131a0abb77eab52282f4fa47a0ef793b7044a292165321"
+  },
+  {
+    "case": "EXIST=3",
+    "rows": 0,
+    "match": true,
+    "actualFile": "EXIST=3.json",
+    "actualSha256": "b7dfcfb9e08bd466177209611092d63cf2f28e596adf7d7afd8560236cdb8571"
+  },
+  {
+    "case": "position3-低",
+    "rows": 1767,
+    "match": true,
+    "actualFile": "position3-低.json",
+    "actualSha256": "e7f148fded701533008b554a3378b504f976773b485f574788cae74bb17b8a20"
+  },
+  {
+    "case": "position3-中",
+    "rows": 495,
+    "match": true,
+    "actualFile": "position3-中.json",
+    "actualSha256": "2b1db69515e73ab2e996f6ffc79a55999e2393178c74974a8e4f4e0e00c5fa08"
+  },
+  {
+    "case": "position3-高",
+    "rows": 3299,
+    "match": true,
+    "actualFile": "position3-高.json",
+    "actualSha256": "2d5b17f4aa577fd78278e073d181e2d4d8e47027f15419b644a6ee91647a6cda"
+  },
+  {
+    "case": "position20",
+    "rows": 2106,
+    "match": true,
+    "actualFile": "position20.json",
+    "actualSha256": "3e71f3e09340ff28d3e5b2ee8b04ce7fa958e56bdd1d77c8fdfca04edc6d2908"
+  },
+  {
+    "case": "two-position-windows",
+    "rows": 4867,
+    "match": true,
+    "actualFile": "two-position-windows.json",
+    "actualSha256": "70930de1ae84f6a4304a97bddad2325061b49d014e1fe7465bdb96ec561e65b6"
+  },
+  {
+    "case": "cross_above",
+    "rows": 1053,
+    "match": true,
+    "actualFile": "cross_above.json",
+    "actualSha256": "324cb3d7d0d1303d8e7b8579357325e6020a1ac175a7a32a35d74f03e6023510"
+  },
+  {
+    "case": "cross_down",
+    "rows": 1463,
+    "match": true,
+    "actualFile": "cross_down.json",
+    "actualSha256": "e6682d2c3022418059a44b96c442799d35a47ef3ddaf1b26c37a88f73ca8c730"
+  },
+  {
+    "case": "close_together",
+    "rows": 3047,
+    "match": true,
+    "actualFile": "close_together.json",
+    "actualSha256": "1300e0bf8c10c33a3fefdf6b9eb188defd9f3330f5629dfd134360e2ba279611"
+  },
+  {
+    "case": "record_high",
+    "rows": 1973,
+    "match": true,
+    "actualFile": "record_high.json",
+    "actualSha256": "aee6c4efba56a6048a20b9bf6c665dcf3a126db63d5769dbbe57c1f6142800d2"
+  },
+  {
+    "case": "record_low",
+    "rows": 835,
+    "match": true,
+    "actualFile": "record_low.json",
+    "actualSha256": "56fea3cdf5a5730b2bde26e5ff17ed52c3706eee2b1829b5c851cc429a2514c6"
+  },
+  {
+    "case": "rsi5",
+    "rows": 4307,
+    "match": true,
+    "actualFile": "rsi5.json",
+    "actualSha256": "c3df865f7a3a034b6b11a25e7c7f4f5840728c2f5cbf153f85f0b7d64e52c812"
+  },
+  {
+    "case": "short-history-ma",
+    "rows": 0,
+    "match": true,
+    "actualFile": "short-history-ma.json",
+    "actualSha256": "a94941f830508c9adb094aeff7d7ff76b4849a5600690f69925cc03175460813"
+  },
+  {
+    "case": "short-history-position",
+    "rows": 0,
+    "match": true,
+    "actualFile": "short-history-position.json",
+    "actualSha256": "1f4f7b53928cdd061483b6988c574f2e6ee40f234be36664c1381e2ef438d454"
+  },
+  {
+    "case": "short-history-cross_above",
+    "rows": 0,
+    "match": true,
+    "actualFile": "short-history-cross_above.json",
+    "actualSha256": "2c5622f3b4a060d171c46f770e7ba8b23870adbba891cb14769f955b8bca3504"
+  },
+  {
+    "case": "rank-desc:dense_rank",
+    "rows": 10,
+    "match": true,
+    "actualFile": "rank-desc_dense_rank.json",
+    "actualSha256": "a4b30e2e7cc32d3aeabc46165cc39b88dcb70c5c6fdee65bc1052bbb4db6a787"
+  },
+  {
+    "case": "rank-asc:rank",
+    "rows": 10,
+    "match": true,
+    "actualFile": "rank-asc_rank.json",
+    "actualSha256": "9eb3af3a1cc46b2ab3231fa6389b4af4389bc777504c67c33c3195a625c5ee7e"
+  },
+  {
+    "case": "rank-desc:row_number",
+    "rows": 10,
+    "match": true,
+    "actualFile": "rank-desc_row_number.json",
+    "actualSha256": "27599c3223f4282c91ab63558c121308134277630c86a3cb1b5075df6720e790"
+  },
+  {
+    "case": "then-rank-limit",
+    "rows": 7,
+    "match": true,
+    "actualFile": "then-rank-limit.json",
+    "actualSha256": "2b4fabc6c3aad145a4c5fbf5747e9111dc744e44000c7082f944f536bafc5af8"
+  },
+  {
+    "case": "query-600000-",
+    "rows": 3824,
+    "match": true,
+    "actualFile": "query-600000-.json",
+    "actualSha256": "2bf459418163053f087a89dd8b9955071e0c9e2db750cfb05415ced6753d305a"
+  },
+  {
+    "case": "query-NO_SUCH_SECURITY-",
+    "rows": 0,
+    "match": true,
+    "actualFile": "query-NO_SUCH_SECURITY-.json",
+    "actualSha256": "fb94c9f0ac3922a4c567d51cc1630b3b27c05403ba85d97c324d9b32845a8263"
+  },
+  {
+    "case": "query-600000-深",
+    "rows": 0,
+    "match": true,
+    "actualFile": "query-600000-深.json",
+    "actualSha256": "24743bd9bdb9ae844bbe28b1a8610a37f3bc5d8a65f460b3038b587a57fd79cc"
+  },
+  {
+    "case": "arithmetic",
+    "rows": 3836,
+    "match": true,
+    "actualFile": "arithmetic.json",
+    "actualSha256": "9178106de038bc8e15ece4ba7853599fdb74d3efdba20916302d0cdb31d5c6e8"
+  },
+  {
+    "case": "seeded-01",
+    "rows": 0,
+    "match": true,
+    "actualFile": "seeded-01.json",
+    "actualSha256": "a567a458764c926eeb0bb116c02782f49917146839f9e2eb525b52de96d2f748"
+  },
+  {
+    "case": "seeded-02",
+    "rows": 0,
+    "match": true,
+    "actualFile": "seeded-02.json",
+    "actualSha256": "abacb6299e196c98e8fd7dc624a73fd73c8918224f646470f6f1dfb3bb28b7a6"
+  },
+  {
+    "case": "seeded-03",
+    "rows": 5242,
+    "match": true,
+    "actualFile": "seeded-03.json",
+    "actualSha256": "e05eb80c8f145cd6f3de31a5a451d6ace6dc6f1de30e68a2f2d386ec5b2ec3de"
+  },
+  {
+    "case": "seeded-04",
+    "rows": 1552,
+    "match": true,
+    "actualFile": "seeded-04.json",
+    "actualSha256": "9510ff31d012320425c1a3110f64157ccc54363a3f2fadd65a3e754600b9627c"
+  },
+  {
+    "case": "seeded-05",
+    "rows": 2348,
+    "match": true,
+    "actualFile": "seeded-05.json",
+    "actualSha256": "82854226bdb4c8dc1e8e65b05a777c5e8f2f9932342f434bad1d9f75d5d3ba53"
+  },
+  {
+    "case": "seeded-06",
+    "rows": 2203,
+    "match": true,
+    "actualFile": "seeded-06.json",
+    "actualSha256": "9b39624314580304c8b9d917b732dfb9a5a1f96ce7c353e9eb5e2f50042a208e"
+  },
+  {
+    "case": "seeded-07",
+    "rows": 9,
+    "match": true,
+    "actualFile": "seeded-07.json",
+    "actualSha256": "c55b9a2f4e2685d41f6af0204cbcf905ba8053b632d7ae5085ffd2bf769bd558"
+  },
+  {
+    "case": "seeded-08",
+    "rows": 0,
+    "match": true,
+    "actualFile": "seeded-08.json",
+    "actualSha256": "6c5ed0080bb0a7083075e7e0a00abea04d8cf92ed2681ea749c79c3b85447251"
+  },
+  {
+    "case": "seeded-09",
+    "rows": 5267,
+    "match": true,
+    "actualFile": "seeded-09.json",
+    "actualSha256": "d3ed585ad664eb6a03b16682879409cd52d2208aed787531155302bf7c4f2da4"
+  },
+  {
+    "case": "seeded-10",
+    "rows": 4,
+    "match": true,
+    "actualFile": "seeded-10.json",
+    "actualSha256": "38a9bba71b559b46d808a24ffe859353a30a686281505a785a179dfbb935246e"
+  },
+  {
+    "case": "seeded-11",
+    "rows": 23,
+    "match": true,
+    "actualFile": "seeded-11.json",
+    "actualSha256": "e407ecf65ebfc950987704c651d9a226b9d881763ec48404b01d3ba9a208e303"
+  },
+  {
+    "case": "seeded-12",
+    "rows": 2682,
+    "match": true,
+    "actualFile": "seeded-12.json",
+    "actualSha256": "c74f8bd2f32237925ca4565f432b1aaf5bc638c7f05ce60c3f692694a0673638"
+  }
+]

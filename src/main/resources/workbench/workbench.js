@@ -10,6 +10,25 @@ const examples = {
     "limit 0,20"
   ].join("\n")
 };
+const markets = { 沪市: "沪", 深市: "深", 京市: "京", 全部市场: "" };
+const operators = {
+  大于: ">", 高于: ">", 超过: ">", ">": ">",
+  小于: "<", 低于: "<", "<": "<", 等于: "=", "=": "=",
+  大于等于: ">=", 不低于: ">=", 至少: ">=", ">=": ">=", "≥": ">=",
+  小于等于: "<=", 不超过: "<=", 至多: "<=", "<=": "<=", "≤": "<="
+};
+const metricUnits = {
+  收盘价: { "": 0, 元: 0 },
+  涨跌幅: { "%": 0 },
+  换手率: { "%": 0 },
+  成交量: { "": 0, 股: 0, 万股: 4, 亿股: 8 },
+  成交额: { "": 0, 元: 0, 万元: 4, 亿元: 8 },
+  量比: { "": 0, 倍: 0 }
+};
+const marketPrefix = new RegExp(`^(${Object.keys(markets).join("|")})\\s*的?\\s*`);
+const comparison = new RegExp(
+  `^(${Object.keys(metricUnits).join("|")}|涨幅)\\s*(${Object.keys(operators).join("|")})\\s*(-?\\d+(?:\\.\\d+)?)\\s*([\\p{Script=Han}%]*)$`, "u"
+);
 const $ = (id) => document.getElementById(id);
 const tabs = [...document.querySelectorAll("[data-tab]")];
 const panel = $("output-panel");
@@ -19,6 +38,7 @@ let pending = null;
 let compiled = null;
 let result = null;
 let active = "sql";
+let previousDsl = null;
 
 function create(tag, text, className) {
   const node = document.createElement(tag);
@@ -34,9 +54,9 @@ function button(text, onClick) {
   return node;
 }
 
-function feedback(message, error = false) {
-  $("feedback").textContent = message;
-  $("feedback").classList.toggle("error", error);
+function feedback(message, error = false, id = "feedback") {
+  $(id).textContent = message;
+  $(id).classList.toggle("error", error);
 }
 
 function refreshControls() {
@@ -65,10 +85,82 @@ function clearArtifacts() {
   render();
 }
 
-function selectExample() {
-  $("dsl").value = examples[$("example").value];
+function replaceDsl(source) {
+  const editor = $("dsl");
+  if (editor.value === source) return;
+  previousDsl = editor.value;
+  editor.value = source;
+  $("restore-dsl").hidden = false;
   clearArtifacts();
   changeTab(service?.executionEnabled ? "result" : "sql");
+}
+
+function scaleThreshold(number, places) {
+  if (places === 0) return number;
+  // Shift the decimal point as text to preserve the exact threshold.
+  const [whole, fraction = ""] = number.split(".");
+  const digits = fraction.padEnd(places, "0");
+  const integer = (whole + digits.slice(0, places)).replace(/^(-?)0+(?=\d)/, "$1");
+  const rest = digits.slice(places).replace(/0+$/, "");
+  return integer + (rest ? "." + rest : "");
+}
+
+function sentenceToDsl(sentence, date) {
+  const text = sentence.normalize("NFKC").trim().replace(/。$/, "");
+  if (!text) throw new Error("请输入选股条件，例如收盘价大于10元。");
+  const prefix = text.match(marketPrefix);
+  const market = prefix ? markets[prefix[1]] : "";
+  const clauses = text.slice(prefix?.[0].length ?? 0).split(/\s*(?:,\s*)?(?:并且|且)\s*/);
+  return clauses.map((part) => {
+    const clause = part.trim();
+    const match = clause.match(comparison);
+    if (!match) throw new Error(clause ? `无法识别「${clause}」。请按“指标 + 比较 + 数值”填写。`
+      : "请在「且」前后各填写一个完整条件。");
+    const [, label, operator, number, unit] = match;
+    const metric = label === "涨幅" ? "涨跌幅" : label;
+    const units = metricUnits[metric];
+    if (!Object.hasOwn(units, unit)) {
+      const allowed = Object.keys(units).filter(Boolean).join("、");
+      throw new Error(`「${label}」请使用 ${allowed} 作为单位。`);
+    }
+    const threshold = scaleThreshold(number, units[unit]) + (unit === "%" ? "%" : "");
+    return `indicator('${market}', '', '${metric}', '${date}', '', '', '') ${operators[operator]} ${threshold}`;
+  }).join("\nand ");
+}
+
+function generateDsl() {
+  const date = $("quick-date");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date.value)) {
+    feedback("请选择有效的行情日期。", true, "quick-feedback");
+    date.focus();
+    return;
+  }
+  const input = $("quick-filter");
+  try {
+    replaceDsl(sentenceToDsl(input.value, date.value));
+    feedback("已生成 DSL，可在下方编辑或编译。", false, "quick-feedback");
+  } catch (error) {
+    feedback(error.message, true, "quick-feedback");
+    input.focus();
+  }
+}
+
+async function pasteToken() {
+  const input = $("token");
+  const previousToken = input.value;
+  try {
+    const token = (await navigator.clipboard.readText()).trim();
+    if (input.value !== previousToken) return;
+    if (!token || token.length > input.maxLength || /\s/.test(token)) {
+      feedback("剪贴板里没有可用的令牌。", true, "token-feedback");
+    } else {
+      input.value = token;
+      feedback("已粘贴令牌。", false, "token-feedback");
+    }
+  } catch {
+    feedback("浏览器无法读取剪贴板。请在令牌栏按 Ctrl+V 或 ⌘V 粘贴。", true, "token-feedback");
+  }
+  input.focus();
 }
 
 function markdownCell(value) {
@@ -227,11 +319,18 @@ async function submit(execute) {
   const snapshot = $("snapshot").value.trim();
   const emptyDsl = !dsl.trim();
   if (!token || emptyDsl || (execute && !snapshot)) {
-    const missing = !token ? $("token") : emptyDsl ? $("dsl") : $("snapshot");
+    if (!token) {
+      feedback("");
+      feedback("请粘贴当前服务的 HTTP 令牌。", true, "token-feedback");
+      $("token").focus();
+      return;
+    }
+    const missing = emptyDsl ? $("dsl") : $("snapshot");
     feedback("请填写" + missing.labels[0].textContent + "。", true);
     missing.focus();
     return;
   }
+  feedback("", false, "token-feedback");
   clearArtifacts();
   const request = new AbortController();
   pending = request;
@@ -248,9 +347,15 @@ async function submit(execute) {
     const value = await response.json();
     if (pending !== request) return;
     if (!response.ok) {
+      if (response.status === 401) {
+        feedback("");
+        feedback("HTTP 令牌无效，请重新粘贴启动当前服务时设置的令牌。", true, "token-feedback");
+        $("token").select();
+        $("token").focus();
+        return;
+      }
       const location = value.line ? "（第 " + value.line + " 行，第 " + value.column + " 列）" : "";
-      feedback(response.status === 401 ? "HTTP 令牌无效，请确认与服务配置一致。"
-        : (value.message ?? value.error ?? "请求失败。") + location, true);
+      feedback((value.message ?? value.error ?? "请求失败。") + location, true);
       if (value.error === "DSL_SYNTAX" || value.error === "STOCK_SLOT_SYNTAX") {
         focusDslError(value.line, value.column);
       }
@@ -284,10 +389,29 @@ for (const [index, tab] of tabs.entries()) {
 }
 $("compile").addEventListener("click", () => submit(false));
 $("run").addEventListener("click", () => submit(true));
-$("example").addEventListener("change", selectExample);
+$("load-example").addEventListener("click", () => {
+  replaceDsl(examples[$("example").value]);
+  feedback("", false, "quick-feedback");
+  $("dsl").focus();
+});
+$("restore-dsl").addEventListener("click", () => {
+  replaceDsl(previousDsl);
+  feedback("", false, "quick-feedback");
+  $("dsl").focus();
+});
+$("generate-dsl").addEventListener("click", generateDsl);
+$("quick-filter").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.isComposing && event.keyCode !== 229) generateDsl();
+});
+for (const id of ["quick-filter", "quick-date"]) {
+  $(id).addEventListener("input", () => feedback("", false, "quick-feedback"));
+}
+$("paste-token").addEventListener("click", pasteToken);
+$("token").addEventListener("input", () => feedback("", false, "token-feedback"));
 for (const id of ["dsl", "snapshot", "max-rows"]) $(id).addEventListener("input", clearArtifacts);
 
-selectExample();
+$("dsl").value = examples.basic;
+changeTab("sql");
 fetch("/workbench/status", { cache: "no-store" }).then((response) => {
   if (!response.ok) throw new Error("服务状态不可用");
   return response.json();

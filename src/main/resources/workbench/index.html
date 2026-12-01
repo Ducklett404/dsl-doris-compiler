@@ -24,25 +24,45 @@
   <div class="workspace">
     <section class="pane" aria-labelledby="editor-heading">
       <div class="pane-heading">
-        <div><h2 id="editor-heading">查询输入</h2><p>输入选股 DSL，或加载一个示例。</p></div>
-        <span class="tag">stock-slot-v1</span>
+        <h2 id="editor-heading">查询输入</h2>
       </div>
       <div class="editor-body">
-        <label for="token">HTTP 令牌</label>
-        <input id="token" type="password" maxlength="4096" spellcheck="false" autocomplete="off" aria-describedby="token-help">
-        <p id="token-help" class="field-hint">粘贴启动服务时复制的令牌，或输入启动时设置的 <code>DSL_HTTP_TOKEN</code>。</p>
-        <label for="example">可用示例</label>
-        <select id="example">
-          <option value="basic">基础收盘价</option>
-          <option value="history">沪市历史新高</option>
-          <option value="ranking">多指标与排名</option>
-        </select>
-        <label for="dsl">选股 DSL</label>
+        <div class="quick-filter">
+          <label for="quick-filter">用一句话选股</label>
+          <input id="quick-filter" value="沪市收盘价大于10元且涨幅超过3%" maxlength="240" spellcheck="false" autocomplete="off" aria-describedby="quick-help quick-feedback">
+          <p id="quick-help" class="field-hint">支持收盘价、涨跌幅、换手率、成交量、成交额和量比。可用沪市、深市或京市开头，多条件用「且」连接。</p>
+          <label for="quick-date">行情日期</label>
+          <div class="field-action">
+            <input id="quick-date" type="date" value="2026-04-14" required>
+            <button type="button" class="button secondary" id="generate-dsl">生成 DSL</button>
+          </div>
+          <p id="quick-feedback" class="field-hint field-status" role="status"></p>
+        </div>
+        <label for="example">示例</label>
+        <div class="field-action">
+          <select id="example">
+            <option value="basic">基础收盘价</option>
+            <option value="history">沪市历史新高</option>
+            <option value="ranking">多指标与排名</option>
+          </select>
+          <button type="button" class="button secondary" id="load-example">加载示例</button>
+        </div>
+        <div class="editor-label">
+          <label for="dsl">选股 DSL</label>
+          <button type="button" class="button text-button" id="restore-dsl" hidden>恢复上一份 DSL</button>
+        </div>
         <textarea id="dsl" required spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="100000"></textarea>
         <div class="fields" id="execution-fields" hidden>
           <div><label for="snapshot">快照 ID</label><input id="snapshot" value="stock-20060104-20260414-v1" maxlength="128" spellcheck="false"></div>
           <div><label for="max-rows">结果上限</label><select id="max-rows"><option>20</option><option selected>100</option><option>1000</option><option>10000</option></select></div>
         </div>
+        <label for="token">HTTP 令牌</label>
+        <div class="field-action">
+          <input id="token" type="password" maxlength="4096" spellcheck="false" autocomplete="off" aria-describedby="token-help token-feedback">
+          <button type="button" class="button secondary" id="paste-token">粘贴令牌</button>
+        </div>
+        <p id="token-help" class="field-hint">使用启动当前服务时设置的令牌。</p>
+        <p id="token-feedback" class="field-hint field-status" role="status"></p>
         <div class="actions">
           <button type="button" class="button primary" id="run" hidden disabled>执行查询</button>
           <button type="button" class="button primary" id="compile" disabled>编译 DSL</button>

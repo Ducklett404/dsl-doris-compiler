@@ -87,7 +87,10 @@ Set-Clipboard -Value $env:DSL_HTTP_TOKEN
 java -jar target/dsl-doris-compiler.jar serve --host 127.0.0.1 --port 8080
 ```
 
-打开 http://127.0.0.1:8080/，将剪贴板中的令牌粘贴到「HTTP 令牌」栏。
+打开 http://127.0.0.1:8080/。在「用一句话选股」中输入例如 `沪市收盘价大于10元且涨幅超过3%`，
+选择与你的数据对应的行情日期，再点「生成 DSL」。也可以手写 DSL，或选中示例后点「加载示例」。
+生成或加载后，可用「恢复上一份 DSL」找回替换前的内容。
+准备编译或运行查询时，点「粘贴令牌」，也可手动将剪贴板中的令牌粘贴到「HTTP 令牌」栏。
 网页、编译接口和执行接口共用 Java 服务。浏览器刷新后需要重新输入令牌。
 
 如需执行真实查询，先启动项目的 [专用 Doris 环境](recovered-doris-environment.md)，

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "java",
+    "-jar",
+    "/Users/shiyilang/Documents/竞赛/揭榜挂帅/dsl-doris-compiler/target/dsl-doris-compiler.jar",
+    "compile-stock-slot-sql",
+    "/Users/shiyilang/Documents/竞赛/揭榜挂帅/dsl-doris-compiler/reports/competition-review/2026-11-28/recheck/unregistered.dsl",
+    "--format",
+    "json"
+  ],
+  "exitCode": 2
+}

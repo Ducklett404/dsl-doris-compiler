@@ -1,0 +1,2060 @@
+[
+  {
+    "testClass": "com.acme.dorisdsl.AccessPathPlannerTest",
+    "test": "emitsAllCandidatesWithCostsAndEliminationReasons",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.AccessPathPlannerTest",
+    "test": "staleMetadataForcesDetailTableFallback",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CatalogSnapshotTest",
+    "test": "loadsCompleteImmutableCatalogSnapshot",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CatalogSnapshotTest",
+    "test": "compileReadsCapturedSnapshotOnlyAndCachesByMetadataVersion",
+    "seconds": "0.014",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CatalogSnapshotTest",
+    "test": "snapshotDefensivelyCopiesMetadataCollections",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CliHttpRegressionTest",
+    "test": "cliServerStartsAndValidTokenCanCompile(Path)",
+    "seconds": "0.456",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CliHttpRegressionTest",
+    "test": "bothServerCommandsRequireConfiguredAuthenticationBeforeStartup(Path)",
+    "seconds": "0.256",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CliHttpRegressionTest",
+    "test": "weakConfiguredTokenIsRejected(Path)",
+    "seconds": "0.133",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CliSnapshotContextTest",
+    "test": "referenceCompilationRetainsHistoricalWindows(Path)",
+    "seconds": "0.68",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CliSnapshotContextTest",
+    "test": "anotherSnapshotUsesHistoricalRowsInsteadOfTheFrozenFeature(Path)",
+    "seconds": "0.672",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CompilationCacheTest",
+    "test": "cachesOnlyStructureAndRebindsSensitiveParametersForEveryRequest",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CompilationCacheTest",
+    "test": "tableMappingChangeProducesNewCatalogVersionAndCacheEntry",
+    "seconds": "0.01",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CompilationCacheTest",
+    "test": "everyCompilerEnvironmentVersionNaturallyInvalidatesSharedCache",
+    "seconds": "0.012",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CompilerTest",
+    "test": "rejectsUnknownFunctionsAndSqlInjectionTokens",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CompilerTest",
+    "test": "compilesComplexDslIntoLayeredParameterizedDorisSql",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CompilerTest",
+    "test": "rejectsWrongTypesAndExtremeLimit",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.CompilerTest",
+    "test": "serializesAstAndRendersMarkdown",
+    "seconds": "0.006",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ConfigOnlyExtensionAcceptanceTest",
+    "test": "acceptsAllConfigOnlyExtensionVectorsWithoutCoreChanges",
+    "seconds": "0.063",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.DorisExecutionMarkdownRendererTest",
+    "test": "rendersStocksTimingFingerprintVersionExplainAndProfile",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.DorisExecutionPolicyTest",
+    "test": "rejectsUnboundedOrInvalidLimits",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.DorisExecutionPolicyTest",
+    "test": "controlledDefaultsAreBoundedAndRequireReadOnlyAccount",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.DorisExplainIntegrationTest",
+    "test": "dorisExplainsLayeredRsiSql",
+    "seconds": "0.0",
+    "status": "skipped"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.FeatureDailyLoweringTest",
+    "test": "highFrequencyIndicatorsPreferFeatureDailyAndBindVersions",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.FeatureDailyLoweringTest",
+    "test": "staleFeatureVersionFallsBackToDetailTable",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.FeatureDailyLoweringTest",
+    "test": "exposesVolatilityColumnMappingInSnapshot",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.FinancialPitTest",
+    "test": "registryRejectsFinancialFunctionWithoutPitMetadata",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.FinancialPitTest",
+    "test": "financialIndicatorsUsePointInTimeVisibilityJoin",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.GoldenSqlSnapshotTest",
+    "test": "generatedSqlAndBindingsMatchFrozenFingerprints",
+    "seconds": "0.009",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "lowAndScopeUseCorrectColumnsAndBindings",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "unavailableMetricFinitePeriodCountsAndMixedCallsFallBack(String)[1]",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "unavailableMetricFinitePeriodCountsAndMixedCallsFallBack(String)[2]",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "unavailableMetricFinitePeriodCountsAndMixedCallsFallBack(String)[3]",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "unavailableMetricFinitePeriodCountsAndMixedCallsFallBack(String)[4]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "registryFingerprintIsDeterministic",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "catalogRoundTripsAndRejectsUnsafeIdentifiers",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "staleRegistryAndUnbuiltDateFallBack",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "cacheSeparatesSnapshotManifestAndUnboundCompilation",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HistoryFeatureTest",
+    "test": "exactIdentityUsesBoundFeaturesAndPreservesWindowContracts",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpSecurityRegressionTest",
+    "test": "executionWithPermissionReachesBackendAndRejectsForgedBody",
+    "seconds": "0.014",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpSecurityRegressionTest",
+    "test": "byteLimitsAlsoApplyToChunkedAndMultibyteBodies",
+    "seconds": "0.012",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpSecurityRegressionTest",
+    "test": "concurrentRequestLimitIsSharedAndPermitIsReleasedAfterFailure",
+    "seconds": "0.011",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpSecurityRegressionTest",
+    "test": "malformedJsonAndPrefixRoutesAreRejectedWithoutLeakingInternals",
+    "seconds": "0.013",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpSecurityRegressionTest",
+    "test": "anonymousExecutionNeverReachesBackend",
+    "seconds": "0.008",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpSecurityRegressionTest",
+    "test": "authenticatorFailuresReturnGenericServerError",
+    "seconds": "0.007",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpSecurityRegressionTest",
+    "test": "bearerTokenAndSeparateExecutionPermissionAreEnforced",
+    "seconds": "0.01",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpServerTest",
+    "test": "servesWorkbenchWithoutBypassingAuthenticationForStockSlotSql",
+    "seconds": "0.127",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpServerTest",
+    "test": "trustedIdentityStillRejectsAuthorizationFieldsInRequestBody",
+    "seconds": "0.022",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpServerTest",
+    "test": "defaultServerRejectsForgedClientAuthorizationContext",
+    "seconds": "0.01",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpServerTest",
+    "test": "executionEndpointDistinguishesSyntaxSemanticDataTimeoutAndDorisFailures",
+    "seconds": "0.014",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpServerTest",
+    "test": "servesHealthCompileAndStructuredErrors",
+    "seconds": "0.014",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.HttpServerTest",
+    "test": "routesStockSlotDslByExplicitVersion",
+    "seconds": "0.011",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MarketDataSemanticsContractTest",
+    "test": "suspensionAndIpoFixtureProducesObservedRowAndFullWindowSemantics",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MarketDataSemanticsContractTest",
+    "test": "semanticViewDerivesScalesAdjustedPricesNullsAndSentinels",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "rejectsMalformedIsNullWithSourceLocation",
+    "seconds": "0.006",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "supportsParameterizedQueryContext",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "rejectsUnsupportedContextKeyAndNonStringContextValue",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "supportsExplicitTradingDayWindowUnit",
+    "seconds": "0.006",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "rejectsUnsupportedWindowUnitAndOversizedWindow",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "supportsCrossSectionalRankBy",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "supportsIsNullAndIsNotNullPredicates",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "rejectsOverlongInListBeforeSqlGeneration",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "rejectsInvalidRankByDirection",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.MinimumSyntaxTest",
+    "test": "rejectsMaliciousDeepExpression",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PluginTest",
+    "test": "rejectsMalformedTemplatePlaceholder",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PluginTest",
+    "test": "rejectsOptionalPlaceholderWithoutConditionalTemplateSupport",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PluginTest",
+    "test": "rejectsTemplateThatOmitsARequiredArgument",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PluginTest",
+    "test": "permitsRepeatedUseOfEveryRequiredArgument",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PluginTest",
+    "test": "rejectsUnsafePluginSqlFragments",
+    "seconds": "0.006",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PluginTest",
+    "test": "addsControlledWindowIndicatorWithoutChangingCompilerCore",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PluginTest",
+    "test": "addsIndicatorWithoutChangingCompilerCore",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PluginTest",
+    "test": "rejectsTemplatePlaceholderOutsideDeclaredArity",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PluginTest",
+    "test": "rejectsUncontrolledWindowBuilder",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PrefixDailyLoweringTest",
+    "test": "prefixDifferenceMatchesDetailWindowWithoutGap",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PrefixDailyLoweringTest",
+    "test": "suspensionGapReturnsNullInBothPaths",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PrefixDailyLoweringTest",
+    "test": "lowersMovingAverageToTwoPointPrefixDifference",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.PrefixDailyLoweringTest",
+    "test": "insufficientWindowReturnsNull",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "priceNullIsDatedByActualSparseObservation",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "sentinelAndMissingExtensionRemainSeparateReasons",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "pairZeroDenominatorAndPreviousNullHaveDistinctEvidence",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "rsiUsesPredecessorAndZeroLossRemainsUnavailable",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "integerAndSentinelPositionInputsDoNotRequireAPriceCompanion",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "identitiesSurviveUnrelatedCallOrderWhitespaceAndLimitButDistinguishPeriods",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "positionExplanationMatchesDeclaredDecimalRoundingForFallbackFields",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "crossSecurityLookupIsExplicitlyPartial",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "insufficientHistoryDoesNotInventAbsentTradingDates",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "everyDerivedOperandNullIsRetainedIncludingAdjustmentFactors",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "zeroDenominatorAndNullNumeratorBothRemainVisible",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "flatWindowContainsEvidenceDatesAndNoMissingValueClaim",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "lookupBindsSecurityTextAndCapsTransferAndProjection",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "derivedPositionFetchesRawOperandsAndKeepsLimits",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "costlyNestedWindowsStopExplainingWithoutChangingCountFlags",
+    "seconds": "0.295",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "datesAreCappedButTotalIsPreserved",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "countIdentitiesIncludePredicateAndDiagnosticRole",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "unboundedPositionRequiresCurrentPriceEvenWhenHistoricalExtremaExist",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "longHistoryClippingIsPartialAndUnboundedOldNullsAreNotMissingInputs",
+    "seconds": "0.014",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "repeatedValueIdentitiesDoNotDependOnCountShapeOrOrder",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "derivedNullWithoutRawEvidenceIsExplicitlyPartial",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "serializedInputsExcludeInternalExpressionAndContainStableMetadata",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "anchoredAggregationReportsItsFullWindow",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "derivedZeroDenominatorsNameTheActualRawOperand",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectAvailabilityDiagnosticsTest",
+    "test": "countInputEvaluatesEarlierIndicatorWindowsWhileCountResultOnlyNeedsObservations",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectCombinationRegressionTest",
+    "test": "decimalPricesKeepExactRsiAccumulationAndFiftyBoundary",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectCombinationRegressionTest",
+    "test": "deferredExtensionRetainsHistoricalFundsForWindowsAndOccurrences",
+    "seconds": "0.007",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectCombinationRegressionTest",
+    "test": "movingAverageKeepsSubPriceScaleDifferencesInBothReferencePaths",
+    "seconds": "0.007",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectCombinationRegressionTest",
+    "test": "exactKeySemijoinPreservesLeftBagNullsSentinelsAndExtensionDuplicates",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectCombinationRegressionTest",
+    "test": "repeatedMetricHasOneDiagnosticInputButDifferentWindowsStaySeparate",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectCombinationRegressionTest",
+    "test": "deferredExtensionUsesExactObservedKeysAndOnlyRegisteredProjection",
+    "seconds": "0.007",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectCombinationRegressionTest",
+    "test": "countResultAndUnknownInputAreDifferentDiagnosticRoles",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectCombinationRegressionTest",
+    "test": "markdownDisclosesIndependentDiagnosticTimesWithoutAddingThemTwice",
+    "seconds": "0.008",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectCombinationRegressionTest",
+    "test": "movingAveragePrecisionDoesNotRewriteFieldAggregations",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "projectSourcesAndLimitationsCannotBeMutatedAfterValidation",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "countAvailabilityIncludesUnknownHistoricalConditionsWithoutChangingCountResult",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "projectFinitePositionKeepsActualObservationsAndFullReferenceRemainsUnpruned",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "crossSectionAndUnboundedMixedInputsRetainFullHistory",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "projectRsiRetainsAnExtraPriceBeforeComputingDeltas",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "sourceNameInjectionAndChangedRegistryAreRejectedBeforeJdbc",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "basicQueriesDoNotRequireTheBlockedExtensionCapability",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "rankingAvailabilityUsesInputBeforeNullFilteringAndThen",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "unavailableIndustryIsRejectedEvenWhenBasicAndCodeSourcesAreReady",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "projectRsiCountAndMixedWindowsRetainTheirDependencies",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "countedComparisonRetainsHistoryForBothOperands",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ProjectDataValidationTest",
+    "test": "availabilityPreservesWindowBindingsAndUsesValuesBeforePredicateAndLimit",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ReviewRegressionTest",
+    "test": "exportGeneratedQueriesForIndependentResultDifferential",
+    "seconds": "0.008",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ReviewRegressionTest",
+    "test": "industryMissingValuesAreNullGuarded",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ReviewRegressionTest",
+    "test": "nullChecksRetainFieldAndWindowDependencies",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ReviewRegressionTest",
+    "test": "betweenBindingsFollowSqlOccurrenceOrderInBothPaths",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ReviewRegressionTest",
+    "test": "featureCoverageAndSnapshotMismatchFallBack",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ReviewRegressionTest",
+    "test": "invalidTypesAndNullLiteralsHaveStableDiagnostics",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ReviewRegressionTest",
+    "test": "countClausesCannotDisappearAndBooleanCountsAreLowered",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.ReviewRegressionTest",
+    "test": "repeatedAndReorderedTemplateArgumentsKeepTheirBindings(Path)",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RollingFeatureTest",
+    "test": "multiWindowFeaturesKeepStrictContractsAndCorrectIdentity",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RollingFeatureTest",
+    "test": "safeCatalogRoundTripAndIdentifierValidation",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RollingFeatureTest",
+    "test": "legacyMa60MixingNoLongerRejectsValidDsl",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RollingFeatureTest",
+    "test": "staleRegistryFallsBack",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RollingFeatureTest",
+    "test": "differentAverageSourceCannotReuseCloseFeature",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RollingFeatureTest",
+    "test": "finiteExtremaMixWithAveragesAndKeepWindowContracts",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RollingFeatureTest",
+    "test": "unsupportedWindowCountsRawAndRsiUseCompleteWindows",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RollingFeatureTest",
+    "test": "cacheAndUnpublishedContextsFallBack",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RuleEngineTest",
+    "test": "rewritesEquivalentPredicatesToGoldenSqlAndTracesRules",
+    "seconds": "0.006",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.RuleEngineTest",
+    "test": "commonWindowExpressionIsSharedAndMatchesGoldenSql",
+    "seconds": "0.006",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.SecurityGateTest",
+    "test": "unsafeTokenLocationStillUsesOriginalMultilineSource",
+    "seconds": "0.012",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.SecurityGateTest",
+    "test": "executionAccountRejectsWritePrivileges",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.SecurityGateTest",
+    "test": "permissionGateRequiresIdentityAndCompilePermission",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.SecurityGateTest",
+    "test": "scanAndCostGatesRejectExpensivePlans",
+    "seconds": "0.011",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.SecurityGateTest",
+    "test": "pluginSignatureVersionAndSqlFragmentsAreEnforced",
+    "seconds": "0.009",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.SecurityGateTest",
+    "test": "dslCannotPassSqlCommentsSubqueriesSemicolonsOrDynamicIdentifiers",
+    "seconds": "0.008",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.SecurityGateTest",
+    "test": "auditHashesSqlAndNeverContainsSensitiveBindingValues",
+    "seconds": "0.009",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.SecurityGateTest",
+    "test": "sqlLikeTextInsideStringLiteralsRemainsValidDslData",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StandardIndicatorPackTest",
+    "test": "baseFieldCrossSignalsScanThePreviousTradingDay",
+    "seconds": "0.008",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StandardIndicatorPackTest",
+    "test": "standardIndicatorsHaveMetadataSignaturesLoweringAndBoundaryTests",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StandardIndicatorPackTest",
+    "test": "rsiSeparatesLagAndAverageWindowsAndMatchesKnownSequence",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StandardIndicatorPackTest",
+    "test": "windowCrossSignalsScanOneMoreTradingDayThanTheLargestWindow",
+    "seconds": "0.007",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StandardIndicatorPackTest",
+    "test": "compilesFirstStandardIndicatorPackAndEmitsVersions",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StandardIndicatorPackTest",
+    "test": "boundaryCasesRejectInvalidStandardIndicatorUsage",
+    "seconds": "0.014",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StandardIndicatorPackTest",
+    "test": "emaUsesRecursiveReferenceSemanticsAndNeverDegradesToMovingAverage",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotCompilerCacheTest",
+    "test": "cachesAreBoundedAndStableSqlTemplateIsReused",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotCompilerPerformanceTest",
+    "test": "complexFormalCorpusStaysBelowCiP95Budget",
+    "seconds": "0.394",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotCorpusAuditorTest",
+    "test": "emitsExactlyOneExplainedResultPerInput(Path)",
+    "seconds": "0.007",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotDslTest",
+    "test": "supportsComparisonsBetweenArithmeticAndThenRule",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotDslTest",
+    "test": "structuresSetsCountsChineseTimeAndPlaceholders",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotDslTest",
+    "test": "alwaysReturnsExplainedUnsupportedClassification",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotDslTest",
+    "test": "preservesFormalPrecedenceAndSelectionLimit",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotDslTest",
+    "test": "parsesAllTwelveCoreFunctionsWithEmptySlots",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[1]",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[2]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[3]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[4]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[5]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[6]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[7]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[8]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[9]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[10]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[11]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[12]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[13]",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[14]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[15]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[16]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[17]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[18]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[19]",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[20]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[21]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[22]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[23]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[24]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[25]",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[26]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[27]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[28]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[29]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[30]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[31]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[32]",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[33]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[34]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[35]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[36]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[37]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[38]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[39]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[40]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[41]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[42]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[43]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[44]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[45]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[46]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[47]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[48]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[49]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[50]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[51]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[52]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[53]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[54]",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[55]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[56]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[57]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[58]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[59]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[60]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[61]",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[62]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[63]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[64]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[65]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[66]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[67]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[68]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[69]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[70]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[71]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[72]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[73]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[74]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[75]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[76]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[77]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[78]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[79]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[80]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[81]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[82]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[83]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionEdgeCaseTest",
+    "test": "fullScenarioMatrix()[84]",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "consAndExistBecomeExplicitOccurrenceWindows",
+    "seconds": "0.023",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "queryDataUsesExactCodeOrNameAndCanParticipateInArithmetic",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "crossFunctionsUsePreviousObservedTradingRow",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "belongIndustryUsesRealIndustryColumnAndCrossSectionAggregate",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "exactSnapshotMa60UsesFrozenFeatureWhileOtherWindowsFallBackSafely",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "rankSupportsAllThreeMethodsIndustryPartitionAndThenPrefilter",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "invalidAndUnmappedInputsFailBeforeSql",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "historicalCountsMixedWindowsAndPositionRetainRowWiseEvaluation",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "indicatorSupportsStrictMovingAverageRsiAndRangeAggregate",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "everyWindowContractPinsNullSuspensionAndIpoPolicies",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "closeTogetherUsesDocumentedOnePercentRelativeDistance",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "recordHighLowAndPositionHaveStrictFullWindowSemantics",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotFunctionSqlTest",
+    "test": "historicalAggregateKeepsPointInTimeAndCompositeKeys",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotLanguageContractTest",
+    "test": "grammarProducesTypedAstForNumberPercentStringAndBoolean",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotLanguageContractTest",
+    "test": "registryFreezesUnitsScalesAndEnums",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotRegistryTest",
+    "test": "positionMetadataAcceptsOnlyARegisteredFieldAndBoundedNumericScale",
+    "seconds": "0.009",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotRegistryTest",
+    "test": "fieldAndExistingLoweringCanBeAddedUsingOnlyConfigAndVectors",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotRegistryTest",
+    "test": "loaderRejectsUnknownPlaceholdersDynamicTablesSubqueriesAndRawSql",
+    "seconds": "0.005",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotRegistryTest",
+    "test": "loaderRejectsUnknownSchemaFieldsReferencesAndInvalidScale",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotRegistryTest",
+    "test": "defaultRegistryIsExecutableAndCarriesCompleteMetadata",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotSecurityResourceTest",
+    "test": "rejectsSqlInjectionAndNeverCopiesUserValuesIntoSql",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotSecurityResourceTest",
+    "test": "executionResourcePolicyRejectsUnsafeLimits",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotSecurityResourceTest",
+    "test": "rejectsUnauthorizedFieldsOversizedWindowsAndDslPayloads",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotSqlCompilerTest",
+    "test": "rejectsMissingDataDefinitionsBeforeSqlGeneration",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotSqlCompilerTest",
+    "test": "lowersExtensionJoinAndThenRankInSeparateStages",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.StockSlotSqlCompilerTest",
+    "test": "lowersAcceptedIndicatorSubsetWithBindingsAndMarketFilter",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.TypeSystemTest",
+    "test": "roeTtmCanCompareWithPercent",
+    "seconds": "0.012",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.TypeSystemTest",
+    "test": "orderByMustResolveToTargetDateScalarValue",
+    "seconds": "0.011",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.TypeSystemTest",
+    "test": "rejectsArithmeticBetweenRatioSeriesAndTradeDateWithDiagnosticContext",
+    "seconds": "0.009",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.TypeSystemTest",
+    "test": "crossUpRequiresSymbolTradeDateOrderableSeriesOperands",
+    "seconds": "0.008",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.WindowSemanticsTest",
+    "test": "noWindowQueryStillFiltersTargetDateInBaseOnly",
+    "seconds": "0.006",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.WindowSemanticsTest",
+    "test": "fixtureDataDocumentsSuspensionIpoAndShortWindowCases",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.WindowSemanticsTest",
+    "test": "emitsWindowSpecsForMaAndLagWithNullPolicies",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.WindowSemanticsTest",
+    "test": "baseCteExpandsTradingDayRangeBeforeFinalTargetDateFilter",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.benchmark.CompilerHotPathIoTest",
+    "test": "warmedCompilePathPerformsNoFileOrNetworkIo",
+    "seconds": "0.361",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.benchmark.JmhPerformanceTest",
+    "test": "allBucketsRunAndComplexDslP95IsBelowFiftyMillisecondsAfterWarmup",
+    "seconds": "12.777",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotCorpusCoverageTest",
+    "test": "reportsAcceptedAndRejectedRowsWithoutTreatingThemAsSqlResults",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotDslParserTest",
+    "test": "keepsThenDistinctFromAndAndPreservesSlots",
+    "seconds": "0.009",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotDslParserTest",
+    "test": "preservesIntervalPercentAndQuotedApostrophe",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotDslParserTest",
+    "test": "rejectsUnknownFunctionWrongArityAndUnrankedThen",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotDslParserTest",
+    "test": "keepsNegativeLimitSentinelUninterpretedAndRejectsMalformedSlot",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotDslParserTest",
+    "test": "reportsSyntaxLocation",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotDslParserTest",
+    "test": "respectsArithmeticPrecedence",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotSafeSqlCompilerTest",
+    "test": "referenceFixtureKeepsMarketCodeAndDateDistinct",
+    "seconds": "0.003",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotSafeSqlCompilerTest",
+    "test": "emitsOnlyWhitelistedIdentifiersAndBoundRawThresholds",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotSafeSqlCompilerTest",
+    "test": "catalogIsExplicitlyReviewedAndAliasesCannotInjectSql",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotSafeSqlCompilerTest",
+    "test": "handlesNegativeThresholdAndOrWithoutDroppingNullRowsIntoResults",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotSafeSqlCompilerTest",
+    "test": "rejectsUnknownOrUnverifiedBusinessSemantics",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.competition.SlotSafeSqlCompilerTest",
+    "test": "rejectsRankMixedDatesAndUnsafeArithmetic",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.golden.GoldenSnapshotTest",
+    "test": "sqlAndAstSnapshotsRemainStable",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.golden.GoldenSnapshotTest",
+    "test": "astSnapshotDeclaresSchemaVersion",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.reference.DifferentialCorpusTest",
+    "test": "p0FinancialPointInTimeCasesPassOneHundredPercent",
+    "seconds": "0.027",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.reference.DifferentialCorpusTest",
+    "test": "sixHundredDslCasesMatchReferenceExecution",
+    "seconds": "0.079",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.reference.DifferentialCorpusTest",
+    "test": "futureReportIsInvisibleBeforeAnnouncement",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.rewrite.DeclarativeRuleEngineTest",
+    "test": "producesDeterministicSqlBindingsAstAndTrace",
+    "seconds": "0.06",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.rewrite.DeclarativeRuleEngineTest",
+    "test": "loadsDefaultRulesAndEmitsCompleteTrace",
+    "seconds": "0.016",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.rewrite.DeclarativeRuleEngineTest",
+    "test": "resolvesConflictsByPriorityWithDeterministicTieBreaker",
+    "seconds": "0.015",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.rewrite.DeclarativeRuleEngineTest",
+    "test": "rejectsConfiguredConflictWhenPolicyIsError",
+    "seconds": "0.018",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.rewrite.DeclarativeRuleEngineTest",
+    "test": "validatesUnknownPropertiesAndCompilerCompatibility",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.rewrite.DeclarativeRuleEngineTest",
+    "test": "activatesAndRollsBackImmutableVersions",
+    "seconds": "0.013",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.rewrite.DeclarativeRuleEngineTest",
+    "test": "stopsAtIterationLimitAndDetectsCycles",
+    "seconds": "0.023",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisBenchmarkMatrixTest",
+    "test": "percentileUsesNearestRankAndRequiresSamples",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisBenchmarkMatrixTest",
+    "test": "markdownContainsComparisonColumnsAndFormula",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisBenchmarkMatrixTest",
+    "test": "everyMatrixDslCompilesForReferenceAndOptimizedPaths",
+    "seconds": "0.007",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisConnectionLifecycleTest",
+    "test": "sessionParallelismIsBoundedWithoutChangingConfiguredQueryBudgets",
+    "seconds": "0.009",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisConnectionLifecycleTest",
+    "test": "connectionClosesWhenSessionConfigurationFails",
+    "seconds": "0.004",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisConnectionLifecycleTest",
+    "test": "connectionClosesWhenBoundedParallelismConfigurationFails",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisConnectionLifecycleTest",
+    "test": "snapshotRegistrationFollowsTheConfiguredDatasetNamespace",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisConnectionLifecycleTest",
+    "test": "connectionClosesWhenReadOnlyVerificationRejectsTheAccount",
+    "seconds": "0.002",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisControlledExecutionIntegrationTest",
+    "test": "scanLimitRejectsBeforeExecutionAndReleasesTheQueueSlot",
+    "seconds": "0.0",
+    "status": "skipped"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisControlledExecutionIntegrationTest",
+    "test": "returnCapIsEnforcedAndResultResourcesRemainUsable",
+    "seconds": "0.0",
+    "status": "skipped"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisControlledExecutionIntegrationTest",
+    "test": "accountsWithWritePrivilegeCannotInitializeTheExecutor",
+    "seconds": "0.0",
+    "status": "skipped"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisControlledExecutionIntegrationTest",
+    "test": "queuedRequestTimesOutWhileFirstRequestHoldsTheSlotAndBothRecover",
+    "seconds": "0.0",
+    "status": "skipped"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisControlledExecutionIntegrationTest",
+    "test": "executesRealPreparedSelectOnTheValidatedSyntheticDataset",
+    "seconds": "0.0",
+    "status": "skipped"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisControlledExecutionIntegrationTest",
+    "test": "unvalidatedAndInjectedSnapshotIdsAreRejectedThenAnotherThreadCanExecute",
+    "seconds": "0.0",
+    "status": "skipped"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisControlledExecutionIntegrationTest",
+    "test": "realDatabaseTimeoutMapsToTimeoutAndTheNextRequestRecovers",
+    "seconds": "0.0",
+    "status": "skipped"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "emptySetInTextIsNotAPlanNode",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "emptySourceWrapperProofRequiresAnEmptySourceNotJustKnownOperators",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "malformedNumberedHeadersDoNotDisappearFromTheEmptySourceProof",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "refusesUnknownExplainShape",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "acceptsRunV5AbsentDateRankPlanWithOnlyPureWrappersAboveEmptySource",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "emptySetDoesNotHideUnknownScanOrOperator",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "takesLargestRecognizedDorisEstimate",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "actualExplainAttributeLabelsAreNotMisclassifiedAsUnknownNodeHeaders",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "wrapperNamesMustMatchEntireTokenWithoutUnknownSuffixOrAdditionalWords",
+    "seconds": "0.001",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "nonnumericUnknownHeadersCannotHideOperatorsWithoutAVPrefix",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "emptySourceCannotHideScansJoinsUnionsTableFunctionsOrUnknownOperators",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisExplainEstimateTest",
+    "test": "acceptsExplicitEmptySetWithoutScanEstimate",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisQueryProfileTest",
+    "test": "unknownLayoutDoesNotClaimAvailable",
+    "seconds": "0.014",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisQueryProfileTest",
+    "test": "profileMatchesExactIdAndPopulatesVerifiedHeaders",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisQueryProfileTest",
+    "test": "incompleteKnownLayoutDoesNotClaimAvailable",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisQueryProfileTest",
+    "test": "invalidIdDoesNotExecuteSql",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisQueryProfileTest",
+    "test": "executorCapturesMainIdAfterResultCloseBeforeMainStatementClose",
+    "seconds": "0.012",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisQueryProfileTest",
+    "test": "idFailureStillClosesStatement",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisQueryProfileTest",
+    "test": "absentProfileRemainsExplicitlyUnavailable",
+    "seconds": "0.0",
+    "status": "passed"
+  },
+  {
+    "testClass": "com.acme.dorisdsl.stockslot.DorisQueryProfileTest",
+    "test": "idCapturePreservesLimitAndClosesItsResources",
+    "seconds": "0.0",
+    "status": "passed"
+  }
+]

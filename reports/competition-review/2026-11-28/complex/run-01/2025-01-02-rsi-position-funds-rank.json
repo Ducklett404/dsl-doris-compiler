@@ -1,0 +1,124 @@
+{
+ "case": "rsi-position-funds-rank",
+ "date": "2025-01-02",
+ "dsl": "(indicator('深', '', 'RSI(6)', '2025-01-02', '', '', '') > 45) and ((position('深', '', '收盘价', '7日', '2025-01-02', '', '', '') = '低') or (indicator('深', '', '主力净流入', '2025-01-02', '', '', '') > 0)) then rank('深', '', '主力净流入', 'desc:rank', '2025-01-02', '', '', '') <= 21 limit 0,13",
+ "status": "PASS",
+ "expected": [
+  [
+   "0",
+   "002245"
+  ],
+  [
+   "0",
+   "000651"
+  ],
+  [
+   "0",
+   "002364"
+  ],
+  [
+   "0",
+   "300766"
+  ],
+  [
+   "0",
+   "001314"
+  ],
+  [
+   "0",
+   "000716"
+  ],
+  [
+   "0",
+   "002693"
+  ],
+  [
+   "0",
+   "000882"
+  ],
+  [
+   "0",
+   "002582"
+  ],
+  [
+   "0",
+   "002918"
+  ],
+  [
+   "0",
+   "002902"
+  ],
+  [
+   "0",
+   "002187"
+  ],
+  [
+   "0",
+   "002112"
+  ]
+ ],
+ "sql": "WITH history AS (\n  SELECT b.mktcode AS mktcode,b.tgtcode AS tgtcode,b.bizdate AS bizdate,\n    b.closePrice AS `v1`,\n    b.closePricePosition AS `v2`,\n    NULLIF(e.ZJLXMainNetTur,-999999) AS `v3`\n  FROM newzl.v_hsj_stock_hq_basic b\n  LEFT JOIN newzl.v_hsj_stock_hq_ext e ON e.mktcode=b.mktcode AND e.tgtcode=b.tgtcode AND e.bizdate=b.bizdate\n  WHERE b.bizdate <= ?\n    AND b.mktcode=0\n),\ndeltas AS (\n  SELECT history.*, `v1` - LAG(`v1`) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate) AS `price_delta`\n  FROM history\n),\nfeatures AS (\n  SELECT deltas.*,\n    CASE WHEN COUNT(price_delta) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 5 PRECEDING AND CURRENT ROW) = 6 AND (SUM(GREATEST(-price_delta,0)) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 5 PRECEDING AND CURRENT ROW)) > 0 THEN CAST((SUM(GREATEST(price_delta,0)) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 5 PRECEDING AND CURRENT ROW)) * 100 AS DECIMAL(30,8)) / NULLIF(CAST(SUM(ABS(price_delta)) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 5 PRECEDING AND CURRENT ROW) AS DECIMAL(24,4)),0) ELSE NULL END AS `f1`,\n    CASE WHEN `v2` IS NULL OR NOT (COUNT(`v2`) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) = 7) OR MAX(CAST(`v2` AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)=MIN(CAST(`v2` AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) THEN NULL WHEN CAST(3 AS DECIMAL(1,0))*(CAST(`v2` AS DECIMAL(36,4))-MIN(CAST(`v2` AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)) <= (MAX(CAST(`v2` AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)-MIN(CAST(`v2` AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)) THEN '低' WHEN CAST(3 AS DECIMAL(1,0))*(CAST(`v2` AS DECIMAL(36,4))-MIN(CAST(`v2` AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)) >= CAST(2 AS DECIMAL(1,0))*(MAX(CAST(`v2` AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)-MIN(CAST(`v2` AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)) THEN '高' ELSE '中' END AS `f2`,\n    `v3` AS `f3`\n  FROM deltas\n),\ncurrent_rows AS (\n  SELECT * FROM features WHERE bizdate = ?\n),\nprefiltered AS (\n  SELECT * FROM current_rows WHERE ((`f1` > ?) AND ((`f2` = ?) OR (`f3` > ?)))\n),\nrank_input AS (\n  SELECT * FROM prefiltered WHERE `v3` IS NOT NULL\n),\nranked AS (\n  SELECT rank_input.*,\n    RANK() OVER (ORDER BY `v3` DESC) AS `r1`\n  FROM rank_input\n)\nSELECT mktcode,tgtcode\nFROM ranked\nWHERE (`r1` <= ?)\nORDER BY `r1`,mktcode,tgtcode\nLIMIT 13;",
+ "executedSql": "WITH history AS (\n  SELECT b.mktcode AS mktcode,b.tgtcode AS tgtcode,b.bizdate AS bizdate,\n    b.closePrice AS \"v1\",\n    b.closePricePosition AS \"v2\",\n    NULLIF(e.ZJLXMainNetTur,-999999) AS \"v3\"\n  FROM newzl.v_hsj_stock_hq_basic b\n  LEFT JOIN newzl.v_hsj_stock_hq_ext e ON e.mktcode=b.mktcode AND e.tgtcode=b.tgtcode AND e.bizdate=b.bizdate\n  WHERE b.bizdate <= ?\n    AND b.mktcode=0\n),\ndeltas AS (\n  SELECT history.*, \"v1\" - LAG(\"v1\") OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate) AS \"price_delta\"\n  FROM history\n),\nfeatures AS (\n  SELECT deltas.*,\n    CASE WHEN COUNT(price_delta) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 5 PRECEDING AND CURRENT ROW) = 6 AND (SUM(GREATEST(-price_delta,0)) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 5 PRECEDING AND CURRENT ROW)) > 0 THEN _dsl_project_portable_rsi_decimal(CAST((SUM(GREATEST(price_delta,0)) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 5 PRECEDING AND CURRENT ROW)) * 100 AS DECIMAL(30,8)), NULLIF(CAST(SUM(ABS(price_delta)) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 5 PRECEDING AND CURRENT ROW) AS DECIMAL(24,4)),0)) ELSE NULL END AS \"f1\",\n    CASE WHEN \"v2\" IS NULL OR NOT (COUNT(\"v2\") OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) = 7) OR MAX(CAST(\"v2\" AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)=MIN(CAST(\"v2\" AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) THEN NULL WHEN CAST(3 AS DECIMAL(1,0))*(CAST(\"v2\" AS DECIMAL(36,4))-MIN(CAST(\"v2\" AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)) <= (MAX(CAST(\"v2\" AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)-MIN(CAST(\"v2\" AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)) THEN '低' WHEN CAST(3 AS DECIMAL(1,0))*(CAST(\"v2\" AS DECIMAL(36,4))-MIN(CAST(\"v2\" AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)) >= CAST(2 AS DECIMAL(1,0))*(MAX(CAST(\"v2\" AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)-MIN(CAST(\"v2\" AS DECIMAL(36,4))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)) THEN '高' ELSE '中' END AS \"f2\",\n    \"v3\" AS \"f3\"\n  FROM deltas\n),\ncurrent_rows AS (\n  SELECT * FROM features WHERE bizdate = ?\n),\nprefiltered AS (\n  SELECT * FROM current_rows WHERE ((\"f1\" > ?) AND ((\"f2\" = ?) OR (\"f3\" > ?)))\n),\nrank_input AS (\n  SELECT * FROM prefiltered WHERE \"v3\" IS NOT NULL\n),\nranked AS (\n  SELECT rank_input.*,\n    RANK() OVER (ORDER BY \"v3\" DESC) AS \"r1\"\n  FROM rank_input\n)\nSELECT mktcode,tgtcode\nFROM ranked\nWHERE (\"r1\" <= ?)\nORDER BY \"r1\",mktcode,tgtcode\nLIMIT 13;",
+ "bindings": [
+  "2025-01-02",
+  "2025-01-02",
+  45,
+  "低",
+  0,
+  21
+ ],
+ "actual": [
+  [
+   "0",
+   "002245"
+  ],
+  [
+   "0",
+   "000651"
+  ],
+  [
+   "0",
+   "002364"
+  ],
+  [
+   "0",
+   "300766"
+  ],
+  [
+   "0",
+   "001314"
+  ],
+  [
+   "0",
+   "000716"
+  ],
+  [
+   "0",
+   "002693"
+  ],
+  [
+   "0",
+   "000882"
+  ],
+  [
+   "0",
+   "002582"
+  ],
+  [
+   "0",
+   "002918"
+  ],
+  [
+   "0",
+   "002902"
+  ],
+  [
+   "0",
+   "002187"
+  ],
+  [
+   "0",
+   "002112"
+  ]
+ ]
+}

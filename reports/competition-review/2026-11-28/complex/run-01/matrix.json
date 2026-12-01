@@ -1,0 +1,2600 @@
+[
+ {
+  "name": "ma-crossover-flow",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "ma",
+    "n": 12
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     2,
+     ">",
+     0
+    ],
+    [
+     "callcmp",
+     3,
+     ">",
+     4
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪', '', '5日均线', '2018-08-20', '', '', '') > indicator('沪', '', '12日均线', '2018-08-20', '', '', '')) and ((indicator('沪', '', '主力净流入', '2018-08-20', '', '', '') > 0) or (indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > indicator('沪', '', '开盘价', '2018-08-20', '', '', '')))"
+ },
+ {
+  "name": "price-position-volume",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "position",
+    "n": 7
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    "高"
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     1,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     1000000
+    ]
+   ]
+  ],
+  "dsl": "(position('沪', '', '收盘价', '7日', '2018-08-20', '', '', '') = '高') and ((indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > indicator('沪', '', '开盘价', '2018-08-20', '', '', '')) and (indicator('沪', '', '成交量', '2018-08-20', '', '', '') > 1000000))"
+ },
+ {
+  "name": "extreme-reversal",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "record_high",
+    "n": 9
+   },
+   {
+    "kind": "record_low",
+    "n": 9
+   },
+   {
+    "kind": "cross_down"
+   },
+   {
+    "kind": "cross_above"
+   }
+  ],
+  "expr": [
+   "or",
+   [
+    "and",
+    [
+     "cmp",
+     0,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     2,
+     "=",
+     true
+    ]
+   ],
+   [
+    "and",
+    [
+     "cmp",
+     1,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     3,
+     "=",
+     true
+    ]
+   ]
+  ],
+  "dsl": "((record_high('沪', '', '收盘价', '9日', '2018-08-20', '', '', '') = True) and (cross_down('沪', '', '收盘价', '开盘价', '2018-08-20', '', '') = True)) or ((record_low('沪', '', '收盘价', '9日', '2018-08-20', '', '', '') = True) and (cross_above('沪', '', '收盘价', '开盘价', '2018-08-20', '', '') = True))"
+ },
+ {
+  "name": "rsi-ma-turn",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "rsi",
+    "n": 6
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    ">",
+    47
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     2,
+     ">=",
+     1
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪', '', 'RSI(6)', '2018-08-20', '', '', '') > 47) and ((indicator('沪', '', '收盘价', '2018-08-20', '', '', '') >= indicator('沪', '', '5日均线', '2018-08-20', '', '', '')) and (indicator('沪', '', '主力净流入', '2018-08-20', '', '', '') > 0))"
+ },
+ {
+  "name": "sum-price-and-lookup",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "query",
+    "keyword": "600000",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "sumcmp",
+    0,
+    1,
+    30
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     0,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     100000
+    ]
+   ]
+  ],
+  "dsl": "((indicator('沪', '', '收盘价', '2018-08-20', '', '', '')+indicator('沪', '', '开盘价', '2018-08-20', '', '', '')) > 30) and ((indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > queryData('沪', '600000', '收盘价', '2018-08-20', '')) and (indicator('沪', '', '成交量', '2018-08-20', '', '', '') > 100000))"
+ },
+ {
+  "name": "lookup-null-fallback",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "NO_SUCH_SECURITY",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "or",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     0,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     "<",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > queryData('沪', 'NO_SUCH_SECURITY', '收盘价', '2018-08-20', '')) or ((indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > indicator('沪', '', '5日均线', '2018-08-20', '', '', '')) and (indicator('沪', '', '主力净流入', '2018-08-20', '', '', '') < 0))"
+ },
+ {
+  "name": "lookup-null-conjunction",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "NO_SUCH_SECURITY",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "or",
+    [
+     "callcmp",
+     0,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     "<",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > queryData('沪', 'NO_SUCH_SECURITY', '收盘价', '2018-08-20', '')) and ((indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > indicator('沪', '', '5日均线', '2018-08-20', '', '', '')) or (indicator('沪', '', '主力净流入', '2018-08-20', '', '', '') < 0))"
+ },
+ {
+  "name": "consecutive-breakout",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "CONS",
+    "metric": "volume",
+    "n": 3,
+    "op": ">",
+    "threshold": 100000,
+    "countOp": ">="
+   },
+   {
+    "kind": "record_high",
+    "n": 9
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     1,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     2,
+     ">",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪', '', '成交量', '2018-08-20', '', '', 'CONS>=3日') > 100000) and ((record_high('沪', '', '收盘价', '9日', '2018-08-20', '', '', '') = True) or (indicator('沪', '', '主力净流入', '2018-08-20', '', '', '') > 0))"
+ },
+ {
+  "name": "exact-flow-streak-rank",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "CONS",
+    "metric": "net",
+    "n": 2,
+    "op": ">",
+    "threshold": 0,
+    "countOp": "="
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "rank",
+    "metric": "volume",
+    "direction": "desc:row_number"
+   }
+  ],
+  "expr": [
+   "cmp",
+   3,
+   "<=",
+   17
+  ],
+  "pre": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "callcmp",
+    1,
+    ">=",
+    2
+   ]
+  ],
+  "limit": 11,
+  "dsl": "(indicator('沪', '', '主力净流入', '2018-08-20', '', '', 'CONS=2日') > 0) and (indicator('沪', '', '收盘价', '2018-08-20', '', '', '') >= indicator('沪', '', '开盘价', '2018-08-20', '', '', '')) then rank('沪', '', '成交量', 'desc:row_number', '2018-08-20', '', '', '') <= 17 limit 0,11"
+ },
+ {
+  "name": "frequency-ma-rank",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "EXIST",
+    "metric": "close",
+    "n": 6,
+    "op": ">",
+    "threshold": 10,
+    "countOp": ">=",
+    "base": {
+     "kind": "ma",
+     "n": 5
+    }
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "600000",
+    "metric": "close"
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   3,
+   "<=",
+   12
+  ],
+  "pre": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "callcmp",
+    1,
+    ">=",
+    2
+   ]
+  ],
+  "limit": 9,
+  "dsl": "(indicator('沪', '', '5日均线', '2018-08-20', '', '', 'EXIST>=6日') > 10) and (indicator('沪', '', '收盘价', '2018-08-20', '', '', '') >= queryData('沪', '600000', '收盘价', '2018-08-20', '')) then rank('沪', '', '收盘价', 'asc:dense_rank', '2018-08-20', '', '', '') <= 12 limit 0,9"
+ },
+ {
+  "name": "exact-frequency-cross",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "EXIST",
+    "metric": "net",
+    "n": 7,
+    "op": "<",
+    "threshold": 0,
+    "countOp": "="
+   },
+   {
+    "kind": "cross_above"
+   },
+   {
+    "kind": "rsi",
+    "n": 6
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     1,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     2,
+     ">=",
+     51
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪', '', '主力净流入', '2018-08-20', '', '', 'EXIST=7日') < 0) and ((cross_above('沪', '', '收盘价', '开盘价', '2018-08-20', '', '') = True) or (indicator('沪', '', 'RSI(6)', '2018-08-20', '', '', '') >= 51))"
+ },
+ {
+  "name": "rsi-position-funds-rank",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "rsi",
+    "n": 6
+   },
+   {
+    "kind": "position",
+    "n": 7
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "rank",
+    "metric": "net",
+    "direction": "desc:rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   3,
+   "<=",
+   21
+  ],
+  "pre": [
+   "and",
+   [
+    "cmp",
+    0,
+    ">",
+    45
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     1,
+     "=",
+     "低"
+    ],
+    [
+     "cmp",
+     2,
+     ">",
+     0
+    ]
+   ]
+  ],
+  "limit": 13,
+  "dsl": "(indicator('沪', '', 'RSI(6)', '2018-08-20', '', '', '') > 45) and ((position('沪', '', '收盘价', '7日', '2018-08-20', '', '', '') = '低') or (indicator('沪', '', '主力净流入', '2018-08-20', '', '', '') > 0)) then rank('沪', '', '主力净流入', 'desc:rank', '2018-08-20', '', '', '') <= 21 limit 0,13"
+ },
+ {
+  "name": "two-ranks-after-price-filter",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   },
+   {
+    "kind": "rank",
+    "metric": "volume",
+    "direction": "desc:row_number"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    3,
+    "<=",
+    60
+   ],
+   [
+    "cmp",
+    4,
+    "<=",
+    100
+   ]
+  ],
+  "pre": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">=",
+    1
+   ],
+   [
+    "cmp",
+    2,
+    ">",
+    10000
+   ]
+  ],
+  "limit": 19,
+  "dsl": "(indicator('沪', '', '收盘价', '2018-08-20', '', '', '') >= indicator('沪', '', '5日均线', '2018-08-20', '', '', '')) and (indicator('沪', '', '成交量', '2018-08-20', '', '', '') > 10000) then (rank('沪', '', '收盘价', 'asc:dense_rank', '2018-08-20', '', '', '') <= 60) and (rank('沪', '', '成交量', 'desc:row_number', '2018-08-20', '', '', '') <= 100) limit 0,19"
+ },
+ {
+  "name": "lookup-flow-volume-rank",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "600000",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   },
+   {
+    "kind": "rank",
+    "metric": "volume",
+    "direction": "desc:row_number"
+   }
+  ],
+  "expr": [
+   "cmp",
+   4,
+   "<=",
+   27
+  ],
+  "pre": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     2,
+     "<",
+     0
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     5000000
+    ]
+   ]
+  ],
+  "limit": 17,
+  "dsl": "(indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > queryData('沪', '600000', '收盘价', '2018-08-20', '')) and ((indicator('沪', '', '主力净流入', '2018-08-20', '', '', '') < 0) or (indicator('沪', '', '成交量', '2018-08-20', '', '', '') > 5000000)) then rank('沪', '', '成交量', 'desc:row_number', '2018-08-20', '', '', '') <= 27 limit 0,17"
+ },
+ {
+  "name": "interval-and-rsi-rank",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "ma",
+    "n": 12
+   },
+   {
+    "kind": "rsi",
+    "n": 6
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   4,
+   "<=",
+   22
+  ],
+  "pre": [
+   "and",
+   [
+    "and",
+    [
+     "callcmp",
+     0,
+     ">=",
+     1
+    ],
+    [
+     "callcmp",
+     0,
+     "<",
+     2
+    ]
+   ],
+   [
+    "cmp",
+    3,
+    "<",
+    60
+   ]
+  ],
+  "limit": 15,
+  "dsl": "((indicator('沪', '', '收盘价', '2018-08-20', '', '', '') >= indicator('沪', '', '5日均线', '2018-08-20', '', '', '')) and (indicator('沪', '', '收盘价', '2018-08-20', '', '', '') < indicator('沪', '', '12日均线', '2018-08-20', '', '', ''))) and (indicator('沪', '', 'RSI(6)', '2018-08-20', '', '', '') < 60) then rank('沪', '', '收盘价', 'asc:dense_rank', '2018-08-20', '', '', '') <= 22 limit 0,15"
+ },
+ {
+  "name": "funds-or-cross_then-price-rank",
+  "date": "2018-08-20",
+  "market": "沪",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "cross_down"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   5,
+   "<=",
+   14
+  ],
+  "pre": [
+   "or",
+   [
+    "and",
+    [
+     "cmp",
+     0,
+     "<",
+     0
+    ],
+    [
+     "callcmp",
+     1,
+     "<",
+     2
+    ]
+   ],
+   [
+    "and",
+    [
+     "cmp",
+     3,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     4,
+     ">",
+     1000000
+    ]
+   ]
+  ],
+  "limit": 10,
+  "dsl": "((indicator('沪', '', '主力净流入', '2018-08-20', '', '', '') < 0) and (indicator('沪', '', '收盘价', '2018-08-20', '', '', '') < indicator('沪', '', '开盘价', '2018-08-20', '', '', ''))) or ((cross_down('沪', '', '收盘价', '开盘价', '2018-08-20', '', '') = True) and (indicator('沪', '', '成交量', '2018-08-20', '', '', '') > 1000000)) then rank('沪', '', '收盘价', 'asc:dense_rank', '2018-08-20', '', '', '') <= 14 limit 0,10"
+ },
+ {
+  "name": "ma-crossover-flow",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "ma",
+    "n": 12
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     2,
+     ">",
+     0
+    ],
+    [
+     "callcmp",
+     3,
+     ">",
+     4
+    ]
+   ]
+  ],
+  "dsl": "(indicator('深', '', '5日均线', '2025-01-02', '', '', '') > indicator('深', '', '12日均线', '2025-01-02', '', '', '')) and ((indicator('深', '', '主力净流入', '2025-01-02', '', '', '') > 0) or (indicator('深', '', '收盘价', '2025-01-02', '', '', '') > indicator('深', '', '开盘价', '2025-01-02', '', '', '')))"
+ },
+ {
+  "name": "price-position-volume",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "position",
+    "n": 7
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    "高"
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     1,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     1000000
+    ]
+   ]
+  ],
+  "dsl": "(position('深', '', '收盘价', '7日', '2025-01-02', '', '', '') = '高') and ((indicator('深', '', '收盘价', '2025-01-02', '', '', '') > indicator('深', '', '开盘价', '2025-01-02', '', '', '')) and (indicator('深', '', '成交量', '2025-01-02', '', '', '') > 1000000))"
+ },
+ {
+  "name": "extreme-reversal",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "record_high",
+    "n": 9
+   },
+   {
+    "kind": "record_low",
+    "n": 9
+   },
+   {
+    "kind": "cross_down"
+   },
+   {
+    "kind": "cross_above"
+   }
+  ],
+  "expr": [
+   "or",
+   [
+    "and",
+    [
+     "cmp",
+     0,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     2,
+     "=",
+     true
+    ]
+   ],
+   [
+    "and",
+    [
+     "cmp",
+     1,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     3,
+     "=",
+     true
+    ]
+   ]
+  ],
+  "dsl": "((record_high('深', '', '收盘价', '9日', '2025-01-02', '', '', '') = True) and (cross_down('深', '', '收盘价', '开盘价', '2025-01-02', '', '') = True)) or ((record_low('深', '', '收盘价', '9日', '2025-01-02', '', '', '') = True) and (cross_above('深', '', '收盘价', '开盘价', '2025-01-02', '', '') = True))"
+ },
+ {
+  "name": "rsi-ma-turn",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "rsi",
+    "n": 6
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    ">",
+    47
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     2,
+     ">=",
+     1
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('深', '', 'RSI(6)', '2025-01-02', '', '', '') > 47) and ((indicator('深', '', '收盘价', '2025-01-02', '', '', '') >= indicator('深', '', '5日均线', '2025-01-02', '', '', '')) and (indicator('深', '', '主力净流入', '2025-01-02', '', '', '') > 0))"
+ },
+ {
+  "name": "sum-price-and-lookup",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "query",
+    "keyword": "000001",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "sumcmp",
+    0,
+    1,
+    30
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     0,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     100000
+    ]
+   ]
+  ],
+  "dsl": "((indicator('深', '', '收盘价', '2025-01-02', '', '', '')+indicator('深', '', '开盘价', '2025-01-02', '', '', '')) > 30) and ((indicator('深', '', '收盘价', '2025-01-02', '', '', '') > queryData('深', '000001', '收盘价', '2025-01-02', '')) and (indicator('深', '', '成交量', '2025-01-02', '', '', '') > 100000))"
+ },
+ {
+  "name": "lookup-null-fallback",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "NO_SUCH_SECURITY",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "or",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     0,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     "<",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('深', '', '收盘价', '2025-01-02', '', '', '') > queryData('深', 'NO_SUCH_SECURITY', '收盘价', '2025-01-02', '')) or ((indicator('深', '', '收盘价', '2025-01-02', '', '', '') > indicator('深', '', '5日均线', '2025-01-02', '', '', '')) and (indicator('深', '', '主力净流入', '2025-01-02', '', '', '') < 0))"
+ },
+ {
+  "name": "lookup-null-conjunction",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "NO_SUCH_SECURITY",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "or",
+    [
+     "callcmp",
+     0,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     "<",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('深', '', '收盘价', '2025-01-02', '', '', '') > queryData('深', 'NO_SUCH_SECURITY', '收盘价', '2025-01-02', '')) and ((indicator('深', '', '收盘价', '2025-01-02', '', '', '') > indicator('深', '', '5日均线', '2025-01-02', '', '', '')) or (indicator('深', '', '主力净流入', '2025-01-02', '', '', '') < 0))"
+ },
+ {
+  "name": "consecutive-breakout",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "CONS",
+    "metric": "volume",
+    "n": 3,
+    "op": ">",
+    "threshold": 100000,
+    "countOp": ">="
+   },
+   {
+    "kind": "record_high",
+    "n": 9
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     1,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     2,
+     ">",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('深', '', '成交量', '2025-01-02', '', '', 'CONS>=3日') > 100000) and ((record_high('深', '', '收盘价', '9日', '2025-01-02', '', '', '') = True) or (indicator('深', '', '主力净流入', '2025-01-02', '', '', '') > 0))"
+ },
+ {
+  "name": "exact-flow-streak-rank",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "CONS",
+    "metric": "net",
+    "n": 2,
+    "op": ">",
+    "threshold": 0,
+    "countOp": "="
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "rank",
+    "metric": "volume",
+    "direction": "desc:row_number"
+   }
+  ],
+  "expr": [
+   "cmp",
+   3,
+   "<=",
+   17
+  ],
+  "pre": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "callcmp",
+    1,
+    ">=",
+    2
+   ]
+  ],
+  "limit": 11,
+  "dsl": "(indicator('深', '', '主力净流入', '2025-01-02', '', '', 'CONS=2日') > 0) and (indicator('深', '', '收盘价', '2025-01-02', '', '', '') >= indicator('深', '', '开盘价', '2025-01-02', '', '', '')) then rank('深', '', '成交量', 'desc:row_number', '2025-01-02', '', '', '') <= 17 limit 0,11"
+ },
+ {
+  "name": "frequency-ma-rank",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "EXIST",
+    "metric": "close",
+    "n": 6,
+    "op": ">",
+    "threshold": 10,
+    "countOp": ">=",
+    "base": {
+     "kind": "ma",
+     "n": 5
+    }
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "000001",
+    "metric": "close"
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   3,
+   "<=",
+   12
+  ],
+  "pre": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "callcmp",
+    1,
+    ">=",
+    2
+   ]
+  ],
+  "limit": 9,
+  "dsl": "(indicator('深', '', '5日均线', '2025-01-02', '', '', 'EXIST>=6日') > 10) and (indicator('深', '', '收盘价', '2025-01-02', '', '', '') >= queryData('深', '000001', '收盘价', '2025-01-02', '')) then rank('深', '', '收盘价', 'asc:dense_rank', '2025-01-02', '', '', '') <= 12 limit 0,9"
+ },
+ {
+  "name": "exact-frequency-cross",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "EXIST",
+    "metric": "net",
+    "n": 7,
+    "op": "<",
+    "threshold": 0,
+    "countOp": "="
+   },
+   {
+    "kind": "cross_above"
+   },
+   {
+    "kind": "rsi",
+    "n": 6
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     1,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     2,
+     ">=",
+     51
+    ]
+   ]
+  ],
+  "dsl": "(indicator('深', '', '主力净流入', '2025-01-02', '', '', 'EXIST=7日') < 0) and ((cross_above('深', '', '收盘价', '开盘价', '2025-01-02', '', '') = True) or (indicator('深', '', 'RSI(6)', '2025-01-02', '', '', '') >= 51))"
+ },
+ {
+  "name": "rsi-position-funds-rank",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "rsi",
+    "n": 6
+   },
+   {
+    "kind": "position",
+    "n": 7
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "rank",
+    "metric": "net",
+    "direction": "desc:rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   3,
+   "<=",
+   21
+  ],
+  "pre": [
+   "and",
+   [
+    "cmp",
+    0,
+    ">",
+    45
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     1,
+     "=",
+     "低"
+    ],
+    [
+     "cmp",
+     2,
+     ">",
+     0
+    ]
+   ]
+  ],
+  "limit": 13,
+  "dsl": "(indicator('深', '', 'RSI(6)', '2025-01-02', '', '', '') > 45) and ((position('深', '', '收盘价', '7日', '2025-01-02', '', '', '') = '低') or (indicator('深', '', '主力净流入', '2025-01-02', '', '', '') > 0)) then rank('深', '', '主力净流入', 'desc:rank', '2025-01-02', '', '', '') <= 21 limit 0,13"
+ },
+ {
+  "name": "two-ranks-after-price-filter",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   },
+   {
+    "kind": "rank",
+    "metric": "volume",
+    "direction": "desc:row_number"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    3,
+    "<=",
+    60
+   ],
+   [
+    "cmp",
+    4,
+    "<=",
+    100
+   ]
+  ],
+  "pre": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">=",
+    1
+   ],
+   [
+    "cmp",
+    2,
+    ">",
+    10000
+   ]
+  ],
+  "limit": 19,
+  "dsl": "(indicator('深', '', '收盘价', '2025-01-02', '', '', '') >= indicator('深', '', '5日均线', '2025-01-02', '', '', '')) and (indicator('深', '', '成交量', '2025-01-02', '', '', '') > 10000) then (rank('深', '', '收盘价', 'asc:dense_rank', '2025-01-02', '', '', '') <= 60) and (rank('深', '', '成交量', 'desc:row_number', '2025-01-02', '', '', '') <= 100) limit 0,19"
+ },
+ {
+  "name": "lookup-flow-volume-rank",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "000001",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   },
+   {
+    "kind": "rank",
+    "metric": "volume",
+    "direction": "desc:row_number"
+   }
+  ],
+  "expr": [
+   "cmp",
+   4,
+   "<=",
+   27
+  ],
+  "pre": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     2,
+     "<",
+     0
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     5000000
+    ]
+   ]
+  ],
+  "limit": 17,
+  "dsl": "(indicator('深', '', '收盘价', '2025-01-02', '', '', '') > queryData('深', '000001', '收盘价', '2025-01-02', '')) and ((indicator('深', '', '主力净流入', '2025-01-02', '', '', '') < 0) or (indicator('深', '', '成交量', '2025-01-02', '', '', '') > 5000000)) then rank('深', '', '成交量', 'desc:row_number', '2025-01-02', '', '', '') <= 27 limit 0,17"
+ },
+ {
+  "name": "interval-and-rsi-rank",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "ma",
+    "n": 12
+   },
+   {
+    "kind": "rsi",
+    "n": 6
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   4,
+   "<=",
+   22
+  ],
+  "pre": [
+   "and",
+   [
+    "and",
+    [
+     "callcmp",
+     0,
+     ">=",
+     1
+    ],
+    [
+     "callcmp",
+     0,
+     "<",
+     2
+    ]
+   ],
+   [
+    "cmp",
+    3,
+    "<",
+    60
+   ]
+  ],
+  "limit": 15,
+  "dsl": "((indicator('深', '', '收盘价', '2025-01-02', '', '', '') >= indicator('深', '', '5日均线', '2025-01-02', '', '', '')) and (indicator('深', '', '收盘价', '2025-01-02', '', '', '') < indicator('深', '', '12日均线', '2025-01-02', '', '', ''))) and (indicator('深', '', 'RSI(6)', '2025-01-02', '', '', '') < 60) then rank('深', '', '收盘价', 'asc:dense_rank', '2025-01-02', '', '', '') <= 22 limit 0,15"
+ },
+ {
+  "name": "funds-or-cross_then-price-rank",
+  "date": "2025-01-02",
+  "market": "深",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "cross_down"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   5,
+   "<=",
+   14
+  ],
+  "pre": [
+   "or",
+   [
+    "and",
+    [
+     "cmp",
+     0,
+     "<",
+     0
+    ],
+    [
+     "callcmp",
+     1,
+     "<",
+     2
+    ]
+   ],
+   [
+    "and",
+    [
+     "cmp",
+     3,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     4,
+     ">",
+     1000000
+    ]
+   ]
+  ],
+  "limit": 10,
+  "dsl": "((indicator('深', '', '主力净流入', '2025-01-02', '', '', '') < 0) and (indicator('深', '', '收盘价', '2025-01-02', '', '', '') < indicator('深', '', '开盘价', '2025-01-02', '', '', ''))) or ((cross_down('深', '', '收盘价', '开盘价', '2025-01-02', '', '') = True) and (indicator('深', '', '成交量', '2025-01-02', '', '', '') > 1000000)) then rank('深', '', '收盘价', 'asc:dense_rank', '2025-01-02', '', '', '') <= 14 limit 0,10"
+ },
+ {
+  "name": "ma-crossover-flow",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "ma",
+    "n": 12
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     2,
+     ">",
+     0
+    ],
+    [
+     "callcmp",
+     3,
+     ">",
+     4
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪|深|京', '', '5日均线', '2026-04-14', '', '', '') > indicator('沪|深|京', '', '12日均线', '2026-04-14', '', '', '')) and ((indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', '') > 0) or (indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') > indicator('沪|深|京', '', '开盘价', '2026-04-14', '', '', '')))"
+ },
+ {
+  "name": "price-position-volume",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "position",
+    "n": 7
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    "高"
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     1,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     1000000
+    ]
+   ]
+  ],
+  "dsl": "(position('沪|深|京', '', '收盘价', '7日', '2026-04-14', '', '', '') = '高') and ((indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') > indicator('沪|深|京', '', '开盘价', '2026-04-14', '', '', '')) and (indicator('沪|深|京', '', '成交量', '2026-04-14', '', '', '') > 1000000))"
+ },
+ {
+  "name": "extreme-reversal",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "record_high",
+    "n": 9
+   },
+   {
+    "kind": "record_low",
+    "n": 9
+   },
+   {
+    "kind": "cross_down"
+   },
+   {
+    "kind": "cross_above"
+   }
+  ],
+  "expr": [
+   "or",
+   [
+    "and",
+    [
+     "cmp",
+     0,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     2,
+     "=",
+     true
+    ]
+   ],
+   [
+    "and",
+    [
+     "cmp",
+     1,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     3,
+     "=",
+     true
+    ]
+   ]
+  ],
+  "dsl": "((record_high('沪|深|京', '', '收盘价', '9日', '2026-04-14', '', '', '') = True) and (cross_down('沪|深|京', '', '收盘价', '开盘价', '2026-04-14', '', '') = True)) or ((record_low('沪|深|京', '', '收盘价', '9日', '2026-04-14', '', '', '') = True) and (cross_above('沪|深|京', '', '收盘价', '开盘价', '2026-04-14', '', '') = True))"
+ },
+ {
+  "name": "rsi-ma-turn",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "rsi",
+    "n": 6
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    ">",
+    47
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     2,
+     ">=",
+     1
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪|深|京', '', 'RSI(6)', '2026-04-14', '', '', '') > 47) and ((indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') >= indicator('沪|深|京', '', '5日均线', '2026-04-14', '', '', '')) and (indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', '') > 0))"
+ },
+ {
+  "name": "sum-price-and-lookup",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "query",
+    "keyword": "600000",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "sumcmp",
+    0,
+    1,
+    30
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     0,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     100000
+    ]
+   ]
+  ],
+  "dsl": "((indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '')+indicator('沪|深|京', '', '开盘价', '2026-04-14', '', '', '')) > 30) and ((indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') > queryData('沪|深|京', '600000', '收盘价', '2026-04-14', '')) and (indicator('沪|深|京', '', '成交量', '2026-04-14', '', '', '') > 100000))"
+ },
+ {
+  "name": "lookup-null-fallback",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "NO_SUCH_SECURITY",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "or",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "and",
+    [
+     "callcmp",
+     0,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     "<",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') > queryData('沪|深|京', 'NO_SUCH_SECURITY', '收盘价', '2026-04-14', '')) or ((indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') > indicator('沪|深|京', '', '5日均线', '2026-04-14', '', '', '')) and (indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', '') < 0))"
+ },
+ {
+  "name": "lookup-null-conjunction",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "NO_SUCH_SECURITY",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "or",
+    [
+     "callcmp",
+     0,
+     ">",
+     2
+    ],
+    [
+     "cmp",
+     3,
+     "<",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') > queryData('沪|深|京', 'NO_SUCH_SECURITY', '收盘价', '2026-04-14', '')) and ((indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') > indicator('沪|深|京', '', '5日均线', '2026-04-14', '', '', '')) or (indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', '') < 0))"
+ },
+ {
+  "name": "consecutive-breakout",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "CONS",
+    "metric": "volume",
+    "n": 3,
+    "op": ">",
+    "threshold": 100000,
+    "countOp": ">="
+   },
+   {
+    "kind": "record_high",
+    "n": 9
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     1,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     2,
+     ">",
+     0
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪|深|京', '', '成交量', '2026-04-14', '', '', 'CONS>=3日') > 100000) and ((record_high('沪|深|京', '', '收盘价', '9日', '2026-04-14', '', '', '') = True) or (indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', '') > 0))"
+ },
+ {
+  "name": "exact-flow-streak-rank",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "CONS",
+    "metric": "net",
+    "n": 2,
+    "op": ">",
+    "threshold": 0,
+    "countOp": "="
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "rank",
+    "metric": "volume",
+    "direction": "desc:row_number"
+   }
+  ],
+  "expr": [
+   "cmp",
+   3,
+   "<=",
+   17
+  ],
+  "pre": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "callcmp",
+    1,
+    ">=",
+    2
+   ]
+  ],
+  "limit": 11,
+  "dsl": "(indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', 'CONS=2日') > 0) and (indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') >= indicator('沪|深|京', '', '开盘价', '2026-04-14', '', '', '')) then rank('沪|深|京', '', '成交量', 'desc:row_number', '2026-04-14', '', '', '') <= 17 limit 0,11"
+ },
+ {
+  "name": "frequency-ma-rank",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "EXIST",
+    "metric": "close",
+    "n": 6,
+    "op": ">",
+    "threshold": 10,
+    "countOp": ">=",
+    "base": {
+     "kind": "ma",
+     "n": 5
+    }
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "600000",
+    "metric": "close"
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   3,
+   "<=",
+   12
+  ],
+  "pre": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "callcmp",
+    1,
+    ">=",
+    2
+   ]
+  ],
+  "limit": 9,
+  "dsl": "(indicator('沪|深|京', '', '5日均线', '2026-04-14', '', '', 'EXIST>=6日') > 10) and (indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') >= queryData('沪|深|京', '600000', '收盘价', '2026-04-14', '')) then rank('沪|深|京', '', '收盘价', 'asc:dense_rank', '2026-04-14', '', '', '') <= 12 limit 0,9"
+ },
+ {
+  "name": "exact-frequency-cross",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "count",
+    "mode": "EXIST",
+    "metric": "net",
+    "n": 7,
+    "op": "<",
+    "threshold": 0,
+    "countOp": "="
+   },
+   {
+    "kind": "cross_above"
+   },
+   {
+    "kind": "rsi",
+    "n": 6
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    0,
+    "=",
+    true
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     1,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     2,
+     ">=",
+     51
+    ]
+   ]
+  ],
+  "dsl": "(indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', 'EXIST=7日') < 0) and ((cross_above('沪|深|京', '', '收盘价', '开盘价', '2026-04-14', '', '') = True) or (indicator('沪|深|京', '', 'RSI(6)', '2026-04-14', '', '', '') >= 51))"
+ },
+ {
+  "name": "rsi-position-funds-rank",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "rsi",
+    "n": 6
+   },
+   {
+    "kind": "position",
+    "n": 7
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "rank",
+    "metric": "net",
+    "direction": "desc:rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   3,
+   "<=",
+   21
+  ],
+  "pre": [
+   "and",
+   [
+    "cmp",
+    0,
+    ">",
+    45
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     1,
+     "=",
+     "低"
+    ],
+    [
+     "cmp",
+     2,
+     ">",
+     0
+    ]
+   ]
+  ],
+  "limit": 13,
+  "dsl": "(indicator('沪|深|京', '', 'RSI(6)', '2026-04-14', '', '', '') > 45) and ((position('沪|深|京', '', '收盘价', '7日', '2026-04-14', '', '', '') = '低') or (indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', '') > 0)) then rank('沪|深|京', '', '主力净流入', 'desc:rank', '2026-04-14', '', '', '') <= 21 limit 0,13"
+ },
+ {
+  "name": "two-ranks-after-price-filter",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   },
+   {
+    "kind": "rank",
+    "metric": "volume",
+    "direction": "desc:row_number"
+   }
+  ],
+  "expr": [
+   "and",
+   [
+    "cmp",
+    3,
+    "<=",
+    60
+   ],
+   [
+    "cmp",
+    4,
+    "<=",
+    100
+   ]
+  ],
+  "pre": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">=",
+    1
+   ],
+   [
+    "cmp",
+    2,
+    ">",
+    10000
+   ]
+  ],
+  "limit": 19,
+  "dsl": "(indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') >= indicator('沪|深|京', '', '5日均线', '2026-04-14', '', '', '')) and (indicator('沪|深|京', '', '成交量', '2026-04-14', '', '', '') > 10000) then (rank('沪|深|京', '', '收盘价', 'asc:dense_rank', '2026-04-14', '', '', '') <= 60) and (rank('沪|深|京', '', '成交量', 'desc:row_number', '2026-04-14', '', '', '') <= 100) limit 0,19"
+ },
+ {
+  "name": "lookup-flow-volume-rank",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "query",
+    "keyword": "600000",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   },
+   {
+    "kind": "rank",
+    "metric": "volume",
+    "direction": "desc:row_number"
+   }
+  ],
+  "expr": [
+   "cmp",
+   4,
+   "<=",
+   27
+  ],
+  "pre": [
+   "and",
+   [
+    "callcmp",
+    0,
+    ">",
+    1
+   ],
+   [
+    "or",
+    [
+     "cmp",
+     2,
+     "<",
+     0
+    ],
+    [
+     "cmp",
+     3,
+     ">",
+     5000000
+    ]
+   ]
+  ],
+  "limit": 17,
+  "dsl": "(indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') > queryData('沪|深|京', '600000', '收盘价', '2026-04-14', '')) and ((indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', '') < 0) or (indicator('沪|深|京', '', '成交量', '2026-04-14', '', '', '') > 5000000)) then rank('沪|深|京', '', '成交量', 'desc:row_number', '2026-04-14', '', '', '') <= 27 limit 0,17"
+ },
+ {
+  "name": "interval-and-rsi-rank",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "ma",
+    "n": 5
+   },
+   {
+    "kind": "ma",
+    "n": 12
+   },
+   {
+    "kind": "rsi",
+    "n": 6
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   4,
+   "<=",
+   22
+  ],
+  "pre": [
+   "and",
+   [
+    "and",
+    [
+     "callcmp",
+     0,
+     ">=",
+     1
+    ],
+    [
+     "callcmp",
+     0,
+     "<",
+     2
+    ]
+   ],
+   [
+    "cmp",
+    3,
+    "<",
+    60
+   ]
+  ],
+  "limit": 15,
+  "dsl": "((indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') >= indicator('沪|深|京', '', '5日均线', '2026-04-14', '', '', '')) and (indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') < indicator('沪|深|京', '', '12日均线', '2026-04-14', '', '', ''))) and (indicator('沪|深|京', '', 'RSI(6)', '2026-04-14', '', '', '') < 60) then rank('沪|深|京', '', '收盘价', 'asc:dense_rank', '2026-04-14', '', '', '') <= 22 limit 0,15"
+ },
+ {
+  "name": "funds-or-cross_then-price-rank",
+  "date": "2026-04-14",
+  "market": "沪|深|京",
+  "calls": [
+   {
+    "kind": "field",
+    "metric": "net"
+   },
+   {
+    "kind": "field",
+    "metric": "close"
+   },
+   {
+    "kind": "field",
+    "metric": "open"
+   },
+   {
+    "kind": "cross_down"
+   },
+   {
+    "kind": "field",
+    "metric": "volume"
+   },
+   {
+    "kind": "rank",
+    "metric": "close",
+    "direction": "asc:dense_rank"
+   }
+  ],
+  "expr": [
+   "cmp",
+   5,
+   "<=",
+   14
+  ],
+  "pre": [
+   "or",
+   [
+    "and",
+    [
+     "cmp",
+     0,
+     "<",
+     0
+    ],
+    [
+     "callcmp",
+     1,
+     "<",
+     2
+    ]
+   ],
+   [
+    "and",
+    [
+     "cmp",
+     3,
+     "=",
+     true
+    ],
+    [
+     "cmp",
+     4,
+     ">",
+     1000000
+    ]
+   ]
+  ],
+  "limit": 10,
+  "dsl": "((indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', '') < 0) and (indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') < indicator('沪|深|京', '', '开盘价', '2026-04-14', '', '', ''))) or ((cross_down('沪|深|京', '', '收盘价', '开盘价', '2026-04-14', '', '') = True) and (indicator('沪|深|京', '', '成交量', '2026-04-14', '', '', '') > 1000000)) then rank('沪|深|京', '', '收盘价', 'asc:dense_rank', '2026-04-14', '', '', '') <= 14 limit 0,10"
+ }
+]

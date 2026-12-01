@@ -1,0 +1,397 @@
+{
+ "engine": "DuckDB 1.4.3",
+ "nativeDorisRun": false,
+ "rawDatabaseSha256": "817b2c2dadaff622709b96a842a7b270d96aeb2b4c50c4312078908d8ebe5690",
+ "snapshot": "stock-20060104-20260414-v1",
+ "manifestSha256": "306f333e28c82c9f2c634d8a1eb64eb49d3092937d8ca7d2742d96ecdcf21a95",
+ "jarSha256": "de7b38388af9ebb0158e41e17963bb1e07dfaa7693cdec2983f4b1a9e602ba98",
+ "retainedObservationsPerSecurity": 28,
+ "cases": [
+  {
+   "name": "ma-crossover-flow",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-ma-crossover-flow.json",
+   "expected": 251,
+   "actual": 251
+  },
+  {
+   "name": "price-position-volume",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-price-position-volume.json",
+   "expected": 106,
+   "actual": 106
+  },
+  {
+   "name": "extreme-reversal",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-extreme-reversal.json",
+   "expected": 86,
+   "actual": 86
+  },
+  {
+   "name": "rsi-ma-turn",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-rsi-ma-turn.json",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "name": "sum-price-and-lookup",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-sum-price-and-lookup.json",
+   "expected": 368,
+   "actual": 368
+  },
+  {
+   "name": "lookup-null-fallback",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-lookup-null-fallback.json",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "name": "lookup-null-conjunction",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-lookup-null-conjunction.json",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "name": "consecutive-breakout",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-consecutive-breakout.json",
+   "expected": 63,
+   "actual": 63
+  },
+  {
+   "name": "exact-flow-streak-rank",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-exact-flow-streak-rank.json",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "name": "frequency-ma-rank",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-frequency-ma-rank.json",
+   "expected": 9,
+   "actual": 9
+  },
+  {
+   "name": "exact-frequency-cross",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-exact-frequency-cross.json",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "name": "rsi-position-funds-rank",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-rsi-position-funds-rank.json",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "name": "two-ranks-after-price-filter",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-two-ranks-after-price-filter.json",
+   "expected": 19,
+   "actual": 19
+  },
+  {
+   "name": "lookup-flow-volume-rank",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-lookup-flow-volume-rank.json",
+   "expected": 17,
+   "actual": 17
+  },
+  {
+   "name": "interval-and-rsi-rank",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-interval-and-rsi-rank.json",
+   "expected": 15,
+   "actual": 15
+  },
+  {
+   "name": "funds-or-cross_then-price-rank",
+   "date": "2018-08-20",
+   "status": "PASS",
+   "artifact": "2018-08-20-funds-or-cross_then-price-rank.json",
+   "expected": 10,
+   "actual": 10
+  },
+  {
+   "name": "ma-crossover-flow",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-ma-crossover-flow.json",
+   "expected": 240,
+   "actual": 240
+  },
+  {
+   "name": "price-position-volume",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-price-position-volume.json",
+   "expected": 174,
+   "actual": 174
+  },
+  {
+   "name": "extreme-reversal",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-extreme-reversal.json",
+   "expected": 47,
+   "actual": 47
+  },
+  {
+   "name": "rsi-ma-turn",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-rsi-ma-turn.json",
+   "expected": 143,
+   "actual": 143
+  },
+  {
+   "name": "sum-price-and-lookup",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-sum-price-and-lookup.json",
+   "expected": 1166,
+   "actual": 1166
+  },
+  {
+   "name": "lookup-null-fallback",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-lookup-null-fallback.json",
+   "expected": 116,
+   "actual": 116
+  },
+  {
+   "name": "lookup-null-conjunction",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-lookup-null-conjunction.json",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "name": "consecutive-breakout",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-consecutive-breakout.json",
+   "expected": 816,
+   "actual": 816
+  },
+  {
+   "name": "exact-flow-streak-rank",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-exact-flow-streak-rank.json",
+   "expected": 11,
+   "actual": 11
+  },
+  {
+   "name": "frequency-ma-rank",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-frequency-ma-rank.json",
+   "expected": 9,
+   "actual": 9
+  },
+  {
+   "name": "exact-frequency-cross",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-exact-frequency-cross.json",
+   "expected": 9,
+   "actual": 9
+  },
+  {
+   "name": "rsi-position-funds-rank",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-rsi-position-funds-rank.json",
+   "expected": 13,
+   "actual": 13
+  },
+  {
+   "name": "two-ranks-after-price-filter",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-two-ranks-after-price-filter.json",
+   "expected": 19,
+   "actual": 19
+  },
+  {
+   "name": "lookup-flow-volume-rank",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-lookup-flow-volume-rank.json",
+   "expected": 17,
+   "actual": 17
+  },
+  {
+   "name": "interval-and-rsi-rank",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-interval-and-rsi-rank.json",
+   "expected": 15,
+   "actual": 15
+  },
+  {
+   "name": "funds-or-cross_then-price-rank",
+   "date": "2025-01-02",
+   "status": "PASS",
+   "artifact": "2025-01-02-funds-or-cross_then-price-rank.json",
+   "expected": 10,
+   "actual": 10
+  },
+  {
+   "name": "ma-crossover-flow",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-ma-crossover-flow.json",
+   "expected": 2612,
+   "actual": 2612
+  },
+  {
+   "name": "price-position-volume",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-price-position-volume.json",
+   "expected": 2062,
+   "actual": 2062
+  },
+  {
+   "name": "extreme-reversal",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-extreme-reversal.json",
+   "expected": 282,
+   "actual": 282
+  },
+  {
+   "name": "rsi-ma-turn",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-rsi-ma-turn.json",
+   "expected": 1573,
+   "actual": 1573
+  },
+  {
+   "name": "sum-price-and-lookup",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-sum-price-and-lookup.json",
+   "expected": 2953,
+   "actual": 2953
+  },
+  {
+   "name": "lookup-null-fallback",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-lookup-null-fallback.json",
+   "expected": 1569,
+   "actual": 1569
+  },
+  {
+   "name": "lookup-null-conjunction",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-lookup-null-conjunction.json",
+   "expected": 0,
+   "actual": 0
+  },
+  {
+   "name": "consecutive-breakout",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-consecutive-breakout.json",
+   "expected": 2922,
+   "actual": 2922
+  },
+  {
+   "name": "exact-flow-streak-rank",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-exact-flow-streak-rank.json",
+   "expected": 11,
+   "actual": 11
+  },
+  {
+   "name": "frequency-ma-rank",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-frequency-ma-rank.json",
+   "expected": 9,
+   "actual": 9
+  },
+  {
+   "name": "exact-frequency-cross",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-exact-frequency-cross.json",
+   "expected": 102,
+   "actual": 102
+  },
+  {
+   "name": "rsi-position-funds-rank",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-rsi-position-funds-rank.json",
+   "expected": 13,
+   "actual": 13
+  },
+  {
+   "name": "two-ranks-after-price-filter",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-two-ranks-after-price-filter.json",
+   "expected": 7,
+   "actual": 7
+  },
+  {
+   "name": "lookup-flow-volume-rank",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-lookup-flow-volume-rank.json",
+   "expected": 17,
+   "actual": 17
+  },
+  {
+   "name": "interval-and-rsi-rank",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-interval-and-rsi-rank.json",
+   "expected": 15,
+   "actual": 15
+  },
+  {
+   "name": "funds-or-cross_then-price-rank",
+   "date": "2026-04-14",
+   "status": "PASS",
+   "artifact": "2026-04-14-funds-or-cross_then-price-rank.json",
+   "expected": 10,
+   "actual": 10
+  }
+ ],
+ "passed": 48,
+ "total": 48
+}

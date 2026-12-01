@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "duckdb",
+      "status": "PASS",
+      "reason": "Install scripts/doris/requirements-selftest.txt"
+    },
+    {
+      "name": "openpyxl",
+      "status": "PASS",
+      "reason": "Install scripts/doris/requirements-selftest.txt"
+    },
+    {
+      "name": "java",
+      "status": "PASS"
+    }
+  ],
+  "runtimeFreeze": {
+    "status": "DISABLED",
+    "environment": null
+  }
+}

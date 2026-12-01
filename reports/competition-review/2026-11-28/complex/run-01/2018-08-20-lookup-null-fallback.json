@@ -1,0 +1,17 @@
+{
+ "case": "lookup-null-fallback",
+ "date": "2018-08-20",
+ "dsl": "(indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > queryData('沪', 'NO_SUCH_SECURITY', '收盘价', '2018-08-20', '')) or ((indicator('沪', '', '收盘价', '2018-08-20', '', '', '') > indicator('沪', '', '5日均线', '2018-08-20', '', '', '')) and (indicator('沪', '', '主力净流入', '2018-08-20', '', '', '') < 0))",
+ "status": "PASS",
+ "expected": [],
+ "sql": "WITH history AS (\n  SELECT b.mktcode AS mktcode,b.tgtcode AS tgtcode,b.bizdate AS bizdate,c.name AS name,c.hyBlkRefName AS hyBlkRefName,\n    b.closePrice AS `v1`,\n    NULLIF(e.ZJLXMainNetTur,-999999) AS `v2`\n  FROM newzl.v_hsj_stock_hq_basic b\n  LEFT JOIN newzl.hsj_stock_code_info c ON c.mktcode=b.mktcode AND c.tgtcode=b.tgtcode\n  LEFT JOIN newzl.v_hsj_stock_hq_ext e ON e.mktcode=b.mktcode AND e.tgtcode=b.tgtcode AND e.bizdate=b.bizdate\n  WHERE b.bizdate <= ?\n    AND b.mktcode=1\n),\nfeatures AS (\n  SELECT history.*,\n    `v1` AS `f1`,\n    MAX(CASE WHEN tgtcode=? OR name=? THEN `v1` END) OVER (PARTITION BY bizdate) AS `f2`,\n    `v1` AS `f3`,\n    CASE WHEN COUNT(`v1`) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 4 PRECEDING AND CURRENT ROW)=5 THEN AVG(CAST(`v1` AS DECIMAL(38,18))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 4 PRECEDING AND CURRENT ROW) ELSE NULL END AS `f4`,\n    `v2` AS `f5`\n  FROM history\n),\ncurrent_rows AS (\n  SELECT * FROM features WHERE bizdate = ?\n)\nSELECT mktcode,tgtcode\nFROM current_rows\nWHERE ((`f1` > `f2`) OR ((`f3` > `f4`) AND (`f5` < ?)))\nORDER BY mktcode,tgtcode;",
+ "executedSql": "WITH history AS (\n  SELECT b.mktcode AS mktcode,b.tgtcode AS tgtcode,b.bizdate AS bizdate,c.name AS name,c.hyBlkRefName AS hyBlkRefName,\n    b.closePrice AS \"v1\",\n    NULLIF(e.ZJLXMainNetTur,-999999) AS \"v2\"\n  FROM newzl.v_hsj_stock_hq_basic b\n  LEFT JOIN newzl.hsj_stock_code_info c ON c.mktcode=b.mktcode AND c.tgtcode=b.tgtcode\n  LEFT JOIN newzl.v_hsj_stock_hq_ext e ON e.mktcode=b.mktcode AND e.tgtcode=b.tgtcode AND e.bizdate=b.bizdate\n  WHERE b.bizdate <= ?\n    AND b.mktcode=1\n),\nfeatures AS (\n  SELECT history.*,\n    \"v1\" AS \"f1\",\n    MAX(CASE WHEN tgtcode=? OR name=? THEN \"v1\" END) OVER (PARTITION BY bizdate) AS \"f2\",\n    \"v1\" AS \"f3\",\n    CASE WHEN COUNT(\"v1\") OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 4 PRECEDING AND CURRENT ROW)=5 THEN AVG(CAST(\"v1\" AS DECIMAL(38,18))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 4 PRECEDING AND CURRENT ROW) ELSE NULL END AS \"f4\",\n    \"v2\" AS \"f5\"\n  FROM history\n),\ncurrent_rows AS (\n  SELECT * FROM features WHERE bizdate = ?\n)\nSELECT mktcode,tgtcode\nFROM current_rows\nWHERE ((\"f1\" > \"f2\") OR ((\"f3\" > \"f4\") AND (\"f5\" < ?)))\nORDER BY mktcode,tgtcode;",
+ "bindings": [
+  "2018-08-20",
+  "NO_SUCH_SECURITY",
+  "NO_SUCH_SECURITY",
+  "2018-08-20",
+  0
+ ],
+ "actual": []
+}

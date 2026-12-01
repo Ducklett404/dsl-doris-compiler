@@ -1,0 +1,100 @@
+{
+ "case": "funds-or-cross_then-price-rank",
+ "date": "2026-04-14",
+ "dsl": "((indicator('沪|深|京', '', '主力净流入', '2026-04-14', '', '', '') < 0) and (indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') < indicator('沪|深|京', '', '开盘价', '2026-04-14', '', '', ''))) or ((cross_down('沪|深|京', '', '收盘价', '开盘价', '2026-04-14', '', '') = True) and (indicator('沪|深|京', '', '成交量', '2026-04-14', '', '', '') > 1000000)) then rank('沪|深|京', '', '收盘价', 'asc:dense_rank', '2026-04-14', '', '', '') <= 14 limit 0,10",
+ "status": "PASS",
+ "expected": [
+  [
+   "1",
+   "900938"
+  ],
+  [
+   "1",
+   "900920"
+  ],
+  [
+   "1",
+   "600696"
+  ],
+  [
+   "1",
+   "900936"
+  ],
+  [
+   "1",
+   "600022"
+  ],
+  [
+   "1",
+   "600567"
+  ],
+  [
+   "0",
+   "002269"
+  ],
+  [
+   "0",
+   "002482"
+  ],
+  [
+   "1",
+   "600157"
+  ],
+  [
+   "1",
+   "600307"
+  ]
+ ],
+ "sql": "WITH history AS (\n  SELECT b.mktcode AS mktcode,b.tgtcode AS tgtcode,b.bizdate AS bizdate,\n    NULLIF(e.ZJLXMainNetTur,-999999) AS `v1`,\n    b.closePrice AS `v2`,\n    b.openPrice AS `v3`,\n    b.volume AS `v4`\n  FROM newzl.v_hsj_stock_hq_basic b\n  LEFT JOIN newzl.v_hsj_stock_hq_ext e ON e.mktcode=b.mktcode AND e.tgtcode=b.tgtcode AND e.bizdate=b.bizdate\n  WHERE b.bizdate <= ?\n    AND (b.mktcode=1 OR b.mktcode=0 OR b.mktcode=103)\n),\nfeatures AS (\n  SELECT history.*,\n    `v1` AS `f1`,\n    `v2` AS `f2`,\n    `v3` AS `f3`,\n    CASE WHEN `v2` IS NOT NULL AND `v3` IS NOT NULL AND LAG(`v2`) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate) IS NOT NULL AND LAG(`v3`) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate) IS NOT NULL THEN (`v2`<`v3` AND LAG(`v2`) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate)>=LAG(`v3`) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate)) ELSE NULL END AS `f4`,\n    `v4` AS `f5`\n  FROM history\n),\ncurrent_rows AS (\n  SELECT * FROM features WHERE bizdate = ?\n),\nprefiltered AS (\n  SELECT * FROM current_rows WHERE (((`f1` < ?) AND (`f2` < `f3`)) OR ((`f4` = ?) AND (`f5` > ?)))\n),\nrank_input AS (\n  SELECT * FROM prefiltered WHERE `v2` IS NOT NULL\n),\nranked AS (\n  SELECT rank_input.*,\n    DENSE_RANK() OVER (ORDER BY `v2` ASC) AS `r1`\n  FROM rank_input\n)\nSELECT mktcode,tgtcode\nFROM ranked\nWHERE (`r1` <= ?)\nORDER BY `r1`,mktcode,tgtcode\nLIMIT 10;",
+ "executedSql": "WITH history AS (\n  SELECT b.mktcode AS mktcode,b.tgtcode AS tgtcode,b.bizdate AS bizdate,\n    NULLIF(e.ZJLXMainNetTur,-999999) AS \"v1\",\n    b.closePrice AS \"v2\",\n    b.openPrice AS \"v3\",\n    b.volume AS \"v4\"\n  FROM newzl.v_hsj_stock_hq_basic b\n  LEFT JOIN newzl.v_hsj_stock_hq_ext e ON e.mktcode=b.mktcode AND e.tgtcode=b.tgtcode AND e.bizdate=b.bizdate\n  WHERE b.bizdate <= ?\n    AND (b.mktcode=1 OR b.mktcode=0 OR b.mktcode=103)\n),\nfeatures AS (\n  SELECT history.*,\n    \"v1\" AS \"f1\",\n    \"v2\" AS \"f2\",\n    \"v3\" AS \"f3\",\n    CASE WHEN \"v2\" IS NOT NULL AND \"v3\" IS NOT NULL AND LAG(\"v2\") OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate) IS NOT NULL AND LAG(\"v3\") OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate) IS NOT NULL THEN (\"v2\"<\"v3\" AND LAG(\"v2\") OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate)>=LAG(\"v3\") OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate)) ELSE NULL END AS \"f4\",\n    \"v4\" AS \"f5\"\n  FROM history\n),\ncurrent_rows AS (\n  SELECT * FROM features WHERE bizdate = ?\n),\nprefiltered AS (\n  SELECT * FROM current_rows WHERE (((\"f1\" < ?) AND (\"f2\" < \"f3\")) OR ((\"f4\" = ?) AND (\"f5\" > ?)))\n),\nrank_input AS (\n  SELECT * FROM prefiltered WHERE \"v2\" IS NOT NULL\n),\nranked AS (\n  SELECT rank_input.*,\n    DENSE_RANK() OVER (ORDER BY \"v2\" ASC) AS \"r1\"\n  FROM rank_input\n)\nSELECT mktcode,tgtcode\nFROM ranked\nWHERE (\"r1\" <= ?)\nORDER BY \"r1\",mktcode,tgtcode\nLIMIT 10;",
+ "bindings": [
+  "2026-04-14",
+  "2026-04-14",
+  0,
+  true,
+  1000000,
+  14
+ ],
+ "actual": [
+  [
+   "1",
+   "900938"
+  ],
+  [
+   "1",
+   "900920"
+  ],
+  [
+   "1",
+   "600696"
+  ],
+  [
+   "1",
+   "900936"
+  ],
+  [
+   "1",
+   "600022"
+  ],
+  [
+   "1",
+   "600567"
+  ],
+  [
+   "0",
+   "002269"
+  ],
+  [
+   "0",
+   "002482"
+  ],
+  [
+   "1",
+   "600157"
+  ],
+  [
+   "1",
+   "600307"
+  ]
+ ]
+}

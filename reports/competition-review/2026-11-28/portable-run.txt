@@ -1,0 +1,8 @@
+Starting portable-fields
+Completed portable-fields
+Starting portable-combinations
+Completed portable-combinations
+Starting portable-rank-combinations
+Completed portable-rank-combinations
+Starting compiler-performance
+Completed compiler-performance

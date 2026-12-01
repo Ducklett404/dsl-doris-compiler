@@ -1,0 +1,75 @@
+{
+ "case": "two-ranks-after-price-filter",
+ "date": "2026-04-14",
+ "dsl": "(indicator('沪|深|京', '', '收盘价', '2026-04-14', '', '', '') >= indicator('沪|深|京', '', '5日均线', '2026-04-14', '', '', '')) and (indicator('沪|深|京', '', '成交量', '2026-04-14', '', '', '') > 10000) then (rank('沪|深|京', '', '收盘价', 'asc:dense_rank', '2026-04-14', '', '', '') <= 60) and (rank('沪|深|京', '', '成交量', 'desc:row_number', '2026-04-14', '', '', '') <= 100) limit 0,19",
+ "status": "PASS",
+ "expected": [
+  [
+   "1",
+   "600340"
+  ],
+  [
+   "0",
+   "000656"
+  ],
+  [
+   "1",
+   "600606"
+  ],
+  [
+   "0",
+   "300027"
+  ],
+  [
+   "0",
+   "000564"
+  ],
+  [
+   "1",
+   "601588"
+  ],
+  [
+   "0",
+   "002321"
+  ]
+ ],
+ "sql": "WITH history AS (\n  SELECT b.mktcode AS mktcode,b.tgtcode AS tgtcode,b.bizdate AS bizdate,\n    b.closePrice AS `v1`,\n    b.volume AS `v2`\n  FROM newzl.v_hsj_stock_hq_basic b\n  WHERE b.bizdate <= ?\n    AND (b.mktcode=1 OR b.mktcode=0 OR b.mktcode=103)\n),\nfeatures AS (\n  SELECT history.*,\n    `v1` AS `f1`,\n    CASE WHEN COUNT(`v1`) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 4 PRECEDING AND CURRENT ROW)=5 THEN AVG(CAST(`v1` AS DECIMAL(38,18))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 4 PRECEDING AND CURRENT ROW) ELSE NULL END AS `f2`,\n    `v2` AS `f3`\n  FROM history\n),\ncurrent_rows AS (\n  SELECT * FROM features WHERE bizdate = ?\n),\nprefiltered AS (\n  SELECT * FROM current_rows WHERE ((`f1` >= `f2`) AND (`f3` > ?))\n),\nrank_input AS (\n  SELECT * FROM prefiltered WHERE `v1` IS NOT NULL AND `v2` IS NOT NULL\n),\nranked AS (\n  SELECT rank_input.*,\n    DENSE_RANK() OVER (ORDER BY `v1` ASC) AS `r1`,\n    ROW_NUMBER() OVER (ORDER BY `v2` DESC,mktcode,tgtcode) AS `r2`\n  FROM rank_input\n)\nSELECT mktcode,tgtcode\nFROM ranked\nWHERE ((`r1` <= ?) AND (`r2` <= ?))\nORDER BY `r1`,mktcode,tgtcode\nLIMIT 19;",
+ "executedSql": "WITH history AS (\n  SELECT b.mktcode AS mktcode,b.tgtcode AS tgtcode,b.bizdate AS bizdate,\n    b.closePrice AS \"v1\",\n    b.volume AS \"v2\"\n  FROM newzl.v_hsj_stock_hq_basic b\n  WHERE b.bizdate <= ?\n    AND (b.mktcode=1 OR b.mktcode=0 OR b.mktcode=103)\n),\nfeatures AS (\n  SELECT history.*,\n    \"v1\" AS \"f1\",\n    CASE WHEN COUNT(\"v1\") OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 4 PRECEDING AND CURRENT ROW)=5 THEN AVG(CAST(\"v1\" AS DECIMAL(38,18))) OVER (PARTITION BY mktcode,tgtcode ORDER BY bizdate ROWS BETWEEN 4 PRECEDING AND CURRENT ROW) ELSE NULL END AS \"f2\",\n    \"v2\" AS \"f3\"\n  FROM history\n),\ncurrent_rows AS (\n  SELECT * FROM features WHERE bizdate = ?\n),\nprefiltered AS (\n  SELECT * FROM current_rows WHERE ((\"f1\" >= \"f2\") AND (\"f3\" > ?))\n),\nrank_input AS (\n  SELECT * FROM prefiltered WHERE \"v1\" IS NOT NULL AND \"v2\" IS NOT NULL\n),\nranked AS (\n  SELECT rank_input.*,\n    DENSE_RANK() OVER (ORDER BY \"v1\" ASC) AS \"r1\",\n    ROW_NUMBER() OVER (ORDER BY \"v2\" DESC,mktcode,tgtcode) AS \"r2\"\n  FROM rank_input\n)\nSELECT mktcode,tgtcode\nFROM ranked\nWHERE ((\"r1\" <= ?) AND (\"r2\" <= ?))\nORDER BY \"r1\",mktcode,tgtcode\nLIMIT 19;",
+ "bindings": [
+  "2026-04-14",
+  "2026-04-14",
+  10000,
+  60,
+  100
+ ],
+ "actual": [
+  [
+   "1",
+   "600340"
+  ],
+  [
+   "0",
+   "000656"
+  ],
+  [
+   "1",
+   "600606"
+  ],
+  [
+   "0",
+   "300027"
+  ],
+  [
+   "0",
+   "000564"
+  ],
+  [
+   "1",
+   "601588"
+  ],
+  [
+   "0",
+   "002321"
+  ]
+ ]
+}

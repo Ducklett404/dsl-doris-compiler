@@ -1,0 +1,205 @@
+{
+  "dslVersion" : "stock-slot-v1",
+  "semanticModel" : {
+    "document" : {
+      "expression" : {
+        "kind" : "Binary",
+        "operator" : ">",
+        "left" : {
+          "kind" : "FunctionCall",
+          "name" : "indicator",
+          "arguments" : [ {
+            "kind" : "Literal",
+            "value" : "京",
+            "type" : "STRING",
+            "span" : {
+              "line" : 1,
+              "column" : 11,
+              "endLine" : 1,
+              "endColumn" : 14
+            }
+          }, {
+            "kind" : "Literal",
+            "value" : "",
+            "type" : "STRING",
+            "span" : {
+              "line" : 1,
+              "column" : 16,
+              "endLine" : 1,
+              "endColumn" : 18
+            }
+          }, {
+            "kind" : "Literal",
+            "value" : "分计收盘价",
+            "type" : "STRING",
+            "span" : {
+              "line" : 1,
+              "column" : 20,
+              "endLine" : 1,
+              "endColumn" : 27
+            }
+          }, {
+            "kind" : "Literal",
+            "value" : "2026-04-14",
+            "type" : "STRING",
+            "span" : {
+              "line" : 1,
+              "column" : 29,
+              "endLine" : 1,
+              "endColumn" : 41
+            }
+          }, {
+            "kind" : "Literal",
+            "value" : "",
+            "type" : "STRING",
+            "span" : {
+              "line" : 1,
+              "column" : 43,
+              "endLine" : 1,
+              "endColumn" : 45
+            }
+          }, {
+            "kind" : "Literal",
+            "value" : "",
+            "type" : "STRING",
+            "span" : {
+              "line" : 1,
+              "column" : 47,
+              "endLine" : 1,
+              "endColumn" : 49
+            }
+          }, {
+            "kind" : "Literal",
+            "value" : "",
+            "type" : "STRING",
+            "span" : {
+              "line" : 1,
+              "column" : 51,
+              "endLine" : 1,
+              "endColumn" : 53
+            }
+          } ],
+          "type" : "NUMBER",
+          "span" : {
+            "line" : 1,
+            "column" : 1,
+            "endLine" : 1,
+            "endColumn" : 54
+          }
+        },
+        "right" : {
+          "kind" : "Literal",
+          "value" : 100,
+          "type" : "NUMBER",
+          "span" : {
+            "line" : 1,
+            "column" : 57,
+            "endLine" : 1,
+            "endColumn" : 60
+          }
+        },
+        "type" : "BOOLEAN",
+        "span" : {
+          "line" : 1,
+          "column" : 1,
+          "endLine" : 1,
+          "endColumn" : 60
+        }
+      },
+      "selectionLimit" : null,
+      "span" : {
+        "line" : 1,
+        "column" : 1,
+        "endLine" : 2,
+        "endColumn" : 6
+      }
+    },
+    "calls" : [ {
+      "function" : "indicator",
+      "span" : {
+        "line" : 1,
+        "column" : 1,
+        "endLine" : 1,
+        "endColumn" : 54
+      },
+      "slots" : [ {
+        "name" : "market",
+        "rawValue" : "京",
+        "structuredValue" : {
+          "value" : "京"
+        }
+      }, {
+        "name" : "filter_scope",
+        "rawValue" : "",
+        "structuredValue" : {
+          "value" : ""
+        }
+      }, {
+        "name" : "indicator_name",
+        "rawValue" : "分计收盘价",
+        "structuredValue" : {
+          "value" : "分计收盘价",
+          "template" : "分计收盘价",
+          "parameters" : { }
+        }
+      }, {
+        "name" : "date",
+        "rawValue" : "2026-04-14",
+        "structuredValue" : {
+          "raw" : "2026-04-14",
+          "reportPeriod" : null,
+          "offsets" : [ ]
+        }
+      }, {
+        "name" : "select_type",
+        "rawValue" : "",
+        "structuredValue" : {
+          "value" : ""
+        }
+      }, {
+        "name" : "agg_func",
+        "rawValue" : "",
+        "structuredValue" : ""
+      }, {
+        "name" : "count_exp",
+        "rawValue" : "",
+        "structuredValue" : null
+      } ]
+    } ]
+  },
+  "logicalPlan" : [ {
+    "kind" : "Scan",
+    "detail" : "newzl.v_hsj_stock_hq_basic"
+  }, {
+    "kind" : "DateAndMarketFilter",
+    "detail" : "2026-04-14 京"
+  }, {
+    "kind" : "Sort",
+    "detail" : "mktcode, tgtcode"
+  }, {
+    "kind" : "Project",
+    "detail" : "mktcode,tgtcode"
+  } ],
+  "windowContracts" : [ ],
+  "sql" : "WITH base AS (\n  SELECT b.mktcode AS mktcode, b.tgtcode AS tgtcode, b.bizdate AS bizdate,\n    (b.closePrice * 100 / 1) AS `m1`\n  FROM newzl.v_hsj_stock_hq_basic b\n  WHERE b.bizdate = ?\n    AND b.mktcode = 103\n)\nSELECT mktcode, tgtcode\nFROM base\nWHERE (`m1` > ?)\nORDER BY mktcode, tgtcode;",
+  "bindings" : [ "2026-04-14", 100 ],
+  "ordered" : false,
+  "coveragePlan" : {
+    "sql" : "WITH base AS (\n  SELECT b.mktcode AS mktcode, b.tgtcode AS tgtcode, b.bizdate AS bizdate,\n    (b.closePrice * 100 / 1) AS `m1`\n  FROM newzl.v_hsj_stock_hq_basic b\n  WHERE b.bizdate = ?\n    AND b.mktcode = 103\n)\nSELECT COUNT(*),COALESCE(SUM(0),0),COALESCE(SUM(CASE WHEN cov.`m1` IS NULL THEN 1 ELSE 0 END),0) FROM base cov;",
+    "samplesSql" : "WITH base AS (\n  SELECT b.mktcode AS mktcode, b.tgtcode AS tgtcode, b.bizdate AS bizdate,\n    (b.closePrice * 100 / 1) AS `m1`\n  FROM newzl.v_hsj_stock_hq_basic b\n  WHERE b.bizdate = ?\n    AND b.mktcode = 103\n)\nSELECT cov.mktcode,cov.tgtcode,0,CASE WHEN cov.`m1` IS NULL THEN 1 ELSE 0 END FROM base cov WHERE cov.`m1` IS NULL ORDER BY cov.mktcode,cov.tgtcode LIMIT 20;",
+    "bindings" : [ "2026-04-14" ],
+    "evaluationDate" : "2026-04-14",
+    "inputs" : [ {
+      "function" : "indicator",
+      "indicator" : "分计收盘价",
+      "alias" : "m1",
+      "inputId" : "562dd54854ec1d8d4993b7bafb2be1a1b8a936eed50f725a07b5c083796e6e6d",
+      "window" : "1 条观察记录",
+      "role" : "VALUE",
+      "requiredObservations" : 1,
+      "horizon" : 0
+    } ],
+    "extensionRequired" : false,
+    "combinedSql" : "WITH base AS (\n  SELECT b.mktcode AS mktcode, b.tgtcode AS tgtcode, b.bizdate AS bizdate,\n    (b.closePrice * 100 / 1) AS `m1`\n  FROM newzl.v_hsj_stock_hq_basic b\n  WHERE b.bizdate = ?\n    AND b.mktcode = 103\n),\ncoverage_flags AS (\n  SELECT cov.mktcode,cov.tgtcode,0 AS ext_missing,CASE WHEN cov.`m1` IS NULL THEN 1 ELSE 0 END AS u0 FROM base cov\n),\ncoverage_totals AS (\n  SELECT coverage_flags.*,COUNT(*) OVER () AS observed,SUM(ext_missing) OVER () AS missing,SUM(u0) OVER () AS n0,ROW_NUMBER() OVER (ORDER BY CASE WHEN ext_missing=1 OR u0=1 THEN 0 ELSE 1 END,mktcode,tgtcode) AS sample_rank\n  FROM coverage_flags\n)\nSELECT COALESCE(d.observed,0),COALESCE(d.missing,0),COALESCE(d.n0,0),d.mktcode,d.tgtcode,d.ext_missing,d.u0\nFROM (SELECT 1 AS seed) s LEFT JOIN (SELECT * FROM coverage_totals WHERE sample_rank<=20) d ON TRUE\nORDER BY d.sample_rank;"
+  }
+}

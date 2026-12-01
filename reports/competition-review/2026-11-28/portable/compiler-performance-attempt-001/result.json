@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "purpose": "LOCAL_COMPLEX_COMPILER_PERFORMANCE",
+  "officialAcceptanceEligible": false,
+  "compilerJarSha256": "de7b38388af9ebb0158e41e17963bb1e07dfaa7693cdec2983f4b1a9e602ba98",
+  "performanceSha256": "e2d28d552b0da2618c0472463826c5fe51a46b5f87f61f4a6e478c1c40842f34",
+  "iterations": 5000,
+  "p95Millis": 0.095834,
+  "memoryAllocation": {
+    "p50": 90832.0,
+    "p95": 162264.0,
+    "p99": 165064.0,
+    "max": 165064.0
+  }
+}
